@@ -1,71 +1,52 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from '../../fixtures/pendingReturn';
 import { ReturnsPage } from '../../pages/AdminPage';
 
-test.describe('반품/교환 액션 처리', { tag: '@returns' }, () => {
-  let returnsPage: ReturnsPage;
+test.describe(
+  '반품/교환 액션 처리',
+  { tag: ['@returns', '@return-actions'] },
+  () => {
+    for (const { label, action } of [
+      { label: '승인', action: 'approve' },
+      { label: '거부', action: 'reject' },
+    ]) {
+      test(`처리 대기 요청을 ${label}하면 결과가 저장된다`, async ({
+        page,
+        pendingReturn,
+      }) => {
+        const returns = new ReturnsPage(page);
+        await returns.gotoReturns();
+        await returns.pendingFilterButton.click();
+        const row = page
+          .getByRole('row')
+          .filter({ hasText: pendingReturn.orderId });
+        await expect(
+          row.getByRole('cell', { name: '처리 대기', exact: true }),
+        ).toBeVisible();
 
-  test.beforeEach(async ({ page }) => {
-    returnsPage = new ReturnsPage(page);
-    await returnsPage.gotoReturns();
-    await returnsPage.waitForPageReady();
-  });
+        const result = page.waitForResponse(
+          (res) =>
+            res.request().method() === 'POST' &&
+            new URL(res.url()).pathname.endsWith(
+              `/admin/returns/${pendingReturn.returnId}/${action}`,
+            ),
+        );
+        await row.getByRole('button', { name: label, exact: true }).click();
+        const response = await result;
+        expect(response.status(), await response.text()).toBe(200);
+        await expect(row).toHaveCount(0);
 
-  test('처리 대기 탭에서 반품 요청이 표시된다', async ({ page }) => {
-    await returnsPage.pendingFilterButton.click();
-
-    await expect(page.getByText('Something went wrong')).not.toBeVisible();
-    await expect(returnsPage.pendingFilterButton).toBeVisible();
-
-    // 데이터가 있는 경우에만 승인/거부 버튼 확인
-    const approveCount = await returnsPage.approveButtons.count();
-    if (approveCount > 0) {
-      await expect(returnsPage.approveButtons.first()).toBeVisible();
-      await expect(returnsPage.rejectButtons.first()).toBeVisible();
+        await page.reload();
+        await page
+          .getByRole('button', { name: label, exact: true })
+          .and(page.locator('button:not(table button)'))
+          .click();
+        await expect(
+          row.getByRole('cell', { name: label, exact: true }),
+        ).toBeVisible();
+        await expect(row.getByText('처리 완료')).toBeVisible();
+        await expect(row.getByRole('button')).toHaveCount(0);
+      });
     }
-  });
-
-  test('승인 버튼 클릭 시 처리 완료로 전환된다', async ({ page }) => {
-    await returnsPage.pendingFilterButton.click();
-
-    const approveCount = await returnsPage.approveButtons.count();
-    if (approveCount === 0) {
-      test.skip();
-      return;
-    }
-
-    await returnsPage.approveButtons.first().click();
-
-    await expect(page.getByText('Something went wrong')).not.toBeVisible();
-    await expect(returnsPage.processedTexts.first()).toBeVisible();
-  });
-
-  test('거부 버튼 클릭 시 처리 완료로 전환된다', async ({ page }) => {
-    await returnsPage.pendingFilterButton.click();
-
-    const rejectCount = await returnsPage.rejectButtons.count();
-    if (rejectCount === 0) {
-      test.skip();
-      return;
-    }
-
-    await returnsPage.rejectButtons.first().click();
-
-    await expect(page.getByText('Something went wrong')).not.toBeVisible();
-    await expect(returnsPage.processedTexts.first()).toBeVisible();
-  });
-
-  test('이미 처리된 항목에는 액션 버튼이 표시되지 않는다', async ({ page }) => {
-    // 승인 탭에는 이미 처리된 항목만 존재해야 함
-    await returnsPage.approvedFilterButton.click();
-
-    await expect(page.getByText('Something went wrong')).not.toBeVisible();
-
-    // 처리된 항목이 있는 경우 승인/거부 버튼이 없어야 함
-    const processedCount = await returnsPage.processedTexts.count();
-    if (processedCount > 0) {
-      // 처리 완료 텍스트가 있는 행에는 승인 버튼이 없어야 함
-      const approveCount = await returnsPage.approveButtons.count();
-      expect(approveCount).toBe(0);
-    }
-  });
-});
+  },
+);
