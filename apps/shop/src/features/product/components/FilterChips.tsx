@@ -27,7 +27,7 @@ export function FilterChips({ filters, onRemove, onClear }: FilterChipsProps) {
   }
   if (filters.size) {
     for (const s of filters.size) {
-      chips.push({ label: `사이즈: ${s}`, key: 'size', value: s });
+      chips.push({ label: `${s}mm`, key: 'size', value: s });
     }
   }
   if (filters.minPrice !== undefined) {
@@ -47,8 +47,11 @@ export function FilterChips({ filters, onRemove, onClear }: FilterChipsProps) {
 
   return (
     <div className={styles.wrapper}>
-      {chips.map((chip, i) => (
-        <span key={i} className={styles.chip}>
+      {chips.map((chip) => (
+        <span
+          key={`${chip.key}-${chip.value ?? chip.label}`}
+          className={styles.chip}
+        >
           {chip.label}
           <button
             type="button"

@@ -1,8 +1,9 @@
 'use client';
 import { productQueries } from '@/features/product/hooks/queries/productQueries';
 import useProductList from '@/features/product/hooks/useProductList';
-import type { ProductFilters, SortOption } from '@/features/product/types';
+import type { ProductFilters } from '@/features/product/types';
 import { useQuery } from '@tanstack/react-query';
+import { SlidersHorizontal } from 'lucide-react';
 import { useState } from 'react';
 import { FilterChips } from './FilterChips';
 import { FilterPanel } from './FilterPanel';
@@ -18,96 +19,146 @@ export function ProductSearchPage() {
     filters,
     setFilters,
     clearFilters,
+    activeFilterCount,
     isFetchingNextPage,
     handleFetchNextPage,
     hasNextPage,
     handleImageLoad,
   } = useProductList();
-
-  const { data: filterOptions } = useQuery(productQueries.filterOptions());
-
+  const options = useQuery(productQueries.filterOptions());
   const [showFilter, setShowFilter] = useState(false);
-
-  const handleSearch = (q: string) => {
-    setFilters({ ...filters, q: q || undefined });
-  };
-
-  const handleSort = (sort: SortOption) => {
-    setFilters({ ...filters, sort });
-  };
-
-  const handleFilterChange = (nextFilters: ProductFilters) => {
-    setFilters(nextFilters);
-  };
 
   const handleRemoveChip = (key: keyof ProductFilters, value?: string) => {
     if (key === 'brand' || key === 'category' || key === 'size') {
-      const current = filters[key] ?? [];
-      const next = value ? current.filter((v) => v !== value) : [];
       setFilters({
         ...filters,
-        [key]: next.length > 0 ? next : undefined,
+        [key]: filters[key]?.filter((item) => item !== value),
       });
     } else {
-      const next = { ...filters };
-      delete next[key];
-      setFilters(next);
+      setFilters({ ...filters, [key]: undefined });
     }
   };
 
   return (
-    <div className={styles.page}>
-      <div className={styles.toolbar}>
-        <SearchBar defaultValue={filters.q ?? ''} onSearch={handleSearch} />
-        <div className={styles.toolbar__actions}>
+    <section className={styles.page} aria-labelledby="catalog-title">
+      <header className={styles.heading}>
+        <h1 id="catalog-title">전체 상품</h1>
+        <SearchBar
+          defaultValue={filters.q ?? ''}
+          onSearch={(q) => setFilters({ ...filters, q: q || undefined })}
+        />
+      </header>
+
+      <div className={styles.filters}>
+        <fieldset className={styles.sizes}>
+          <legend>
+            구매 가능한 사이즈 <span>(mm)</span>
+          </legend>
+          {options.data ? (
+            <div className={styles.sizeList}>
+              {options.data.sizes.map((size) => {
+                const selected = filters.size?.includes(size) ?? false;
+                return (
+                  <button
+                    type="button"
+                    key={size}
+                    className={styles.size}
+                    aria-pressed={selected}
+                    onClick={() =>
+                      selected
+                        ? handleRemoveChip('size', size)
+                        : setFilters({
+                            ...filters,
+                            size: [...(filters.size ?? []), size],
+                          })
+                    }
+                  >
+                    {size}
+                  </button>
+                );
+              })}
+              {options.data.sizes.length === 0 && (
+                <p>선택 가능한 사이즈가 없습니다.</p>
+              )}
+            </div>
+          ) : options.isError ? (
+            <p role="status">
+              필터를 불러오지 못했습니다.{' '}
+              <button type="button" onClick={() => options.refetch()}>
+                다시 시도
+              </button>
+            </p>
+          ) : (
+            <p role="status">사이즈를 불러오는 중입니다.</p>
+          )}
+        </fieldset>
+
+        <div className={styles.toolbar}>
           <button
             type="button"
             className={styles.filterToggle}
-            onClick={() => setShowFilter((v) => !v)}
+            aria-expanded={showFilter}
+            aria-controls="catalog-filters"
+            disabled={!options.data}
+            onClick={() => setShowFilter((open) => !open)}
           >
+            <SlidersHorizontal size={16} aria-hidden="true" />
             필터 {showFilter ? '닫기' : '열기'}
           </button>
-          <SortSelect value={filters.sort ?? 'latest'} onChange={handleSort} />
-        </div>
-      </div>
-
-      {showFilter && filterOptions && (
-        <FilterPanel
-          filterOptions={filterOptions}
-          filters={filters}
-          onChange={handleFilterChange}
-        />
-      )}
-
-      <FilterChips
-        filters={filters}
-        onRemove={handleRemoveChip}
-        onClear={clearFilters}
-      />
-
-      <div className={cardStyles.grid}>
-        {productList.map(({ productId, image, brand, title, price }) => (
-          <ProductCardBtn
-            key={productId}
-            productId={productId}
-            src={image}
-            brand={brand}
-            title={title}
-            price={price}
-            onAllImageLoad={handleImageLoad}
+          <SortSelect
+            value={filters.sort ?? 'latest'}
+            onChange={(sort) => setFilters({ ...filters, sort })}
           />
-        ))}
+        </div>
+        <div id="catalog-filters" hidden={!showFilter}>
+          {showFilter && options.data && (
+            <FilterPanel
+              filterOptions={options.data}
+              filters={filters}
+              onChange={setFilters}
+            />
+          )}
+        </div>
+        <FilterChips
+          filters={filters}
+          onRemove={handleRemoveChip}
+          onClear={clearFilters}
+        />
       </div>
 
-      {productList.length === 0 && (
-        <p className={styles.empty}>검색 결과가 없습니다.</p>
+      {productList.length > 0 ? (
+        <div className={cardStyles.grid}>
+          {productList.map(({ productId, image, brand, title, price }) => (
+            <ProductCardBtn
+              key={productId}
+              productId={productId}
+              src={image}
+              brand={brand}
+              title={title}
+              price={price}
+              onAllImageLoad={handleImageLoad}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className={styles.empty}>
+          <p role="status">
+            {activeFilterCount
+              ? '검색 결과가 없습니다.'
+              : '판매 중인 상품이 없습니다.'}
+          </p>
+          {activeFilterCount > 0 && (
+            <button type="button" onClick={clearFilters}>
+              조건 해제하고 전체 상품 보기
+            </button>
+          )}
+        </div>
       )}
 
       {hasNextPage && (
         <div className={styles.loadMore}>
           <button
             type="button"
-            className={styles.loadMoreBtn}
             onClick={handleFetchNextPage}
             disabled={isFetchingNextPage}
           >
@@ -115,6 +166,6 @@ export function ProductSearchPage() {
           </button>
         </div>
       )}
-    </div>
+    </section>
   );
 }

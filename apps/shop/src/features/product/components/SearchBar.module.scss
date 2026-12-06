@@ -1,17 +1,24 @@
 .wrapper {
+  display: flex;
+  align-items: center;
   width: 100%;
+  max-width: 32rem;
+  border: 1px solid $gray-light;
+  border-radius: $radius-xs;
+
+  &:focus-within { border-color: currentColor; }
 }
 
 .input {
-  width: 100%;
-  padding: 10px 16px;
-  border: 1px solid $gray-light;
-  border-radius: $radius-xs;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
   font-size: $font-sm;
-  outline: none;
-  transition: border-color 0.2s;
+}
 
-  &:focus {
-    border-color: $primary;
-  }
+.submit {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
 }
