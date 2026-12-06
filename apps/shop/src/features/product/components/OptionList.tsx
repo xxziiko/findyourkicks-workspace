@@ -1,30 +1,28 @@
-import { Option } from '@/features/product';
 import type { InventoryItem, SelectedOption } from '@/features/product/types';
+import Option from './Option';
 
 export default function OptionList({
   selectedOptions,
   onQuantityChange,
   onDelete,
   price,
-  inventory,
 }: {
-  selectedOptions: SelectedOption[];
+  selectedOptions: (InventoryItem & SelectedOption)[];
   onQuantityChange: (id: string, quantity: number) => void;
   onDelete: (id: string) => void;
   price: number;
-  inventory: InventoryItem[];
 }) {
   return (
-    <ul>
-      {selectedOptions.map(({ size, quantity }) => (
+    <ul aria-label="선택한 사이즈">
+      {selectedOptions.map((option) => (
         <Option
-          key={size}
-          size={size}
-          quantity={quantity}
+          key={option.size}
+          size={option.size}
+          quantity={option.quantity}
+          inventory={option}
           price={price}
-          inventory={inventory}
-          onQuantityChange={onQuantityChange}
           onDelete={onDelete}
+          onQuantityChange={onQuantityChange}
         />
       ))}
     </ul>
