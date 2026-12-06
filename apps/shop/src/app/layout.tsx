@@ -4,8 +4,8 @@ import type { Metadata } from 'next';
 import { ClientLayout } from './_layouts/ClientLayout';
 
 export const metadata: Metadata = {
-  title: 'SHOP | findyourkicks',
-  description: 'find your kicks',
+  title: 'FindYourKicks | 스니커즈 편집숍',
+  description: '브랜드와 사이즈로 스니커즈를 찾아보세요.',
 };
 
 export default async function RootLayout({
@@ -15,12 +15,6 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <head>
-        {/* 배너 이미지 사전 로딩 */}
-        <link rel="preload" as="image" href="/images/banner1.webp" />
-        <link rel="preload" as="image" href="/images/banner2.webp" />
-        <link rel="preload" as="image" href="/images/banner3.webp" />
-      </head>
       <body>
         <ClientLayout>{children}</ClientLayout>
       </body>
