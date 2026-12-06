@@ -72,6 +72,12 @@ jobs:
               - 'supabase/functions/products/**'
             e2e_returns:
               - 'apps/admin/src/features/returns/**'
+              - 'playwright/tests/admin/returns-actions.spec.ts'
+              - 'playwright/fixtures/pendingReturn.ts'
+              - 'scripts/qa/run-local-returns.sh'
+              - 'scripts/qa/fixtures/returns-base.sql'
+              - 'supabase/migrations/**'
+              - '.github/workflows/returns-e2e.yml'
               - 'supabase/functions/admin/**'
             e2e_dashboard:
               - 'apps/admin/src/pages/Dashboard.tsx'
@@ -128,7 +134,7 @@ jobs:
   qa-shop:
     needs: detect-changes
     if: needs.detect-changes.outputs.shop_changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -176,7 +182,7 @@ jobs:
   qa-admin:
     needs: detect-changes
     if: needs.detect-changes.outputs.admin_changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -222,11 +228,10 @@ jobs:
   e2e-admin:
     needs: detect-changes
     if: needs.detect-changes.outputs.e2e_tags != '' || needs.detect-changes.outputs.e2e_all == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-      VITE_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       VITE_API_URL: ${{ secrets.SUPABASE_URL }}/functions/v1
       VITE_BASE_URL: http://localhost:3000
       ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
@@ -258,9 +263,9 @@ jobs:
       - name: Run Playwright E2E (domain-scoped)
         run: |
           if [ "${{ needs.detect-changes.outputs.e2e_all }}" = "true" ]; then
-            pnpm exec playwright test
+            pnpm exec playwright test --grep-invert @return-actions
           else
-            pnpm exec playwright test --grep "${{ needs.detect-changes.outputs.e2e_tags }}"
+            pnpm exec playwright test --grep-invert @return-actions --grep "${{ needs.detect-changes.outputs.e2e_tags }}"
           fi
 
       - name: Upload Playwright report
@@ -270,6 +275,11 @@ jobs:
           name: playwright-report-pr-${{ github.event.pull_request.number }}
           path: playwright-report/
           retention-days: 7
+
+  e2e-returns:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.e2e_all == 'true' || contains(needs.detect-changes.outputs.e2e_tags, '@returns')
+    uses: ./.github/workflows/returns-e2e.yml
 
   vitest:
     needs: detect-changes
