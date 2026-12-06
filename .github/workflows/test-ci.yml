@@ -226,7 +226,6 @@ jobs:
     env:
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-      VITE_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       VITE_API_URL: ${{ secrets.SUPABASE_URL }}/functions/v1
       VITE_BASE_URL: http://localhost:3000
       ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
@@ -256,6 +255,9 @@ jobs:
         run: npx wait-on http://localhost:5173 --timeout 120000
 
       - name: Run Playwright E2E (domain-scoped)
+        env:
+          E2E_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TEST_ACCOUNT_PW: ${{ secrets.TEST_ACCOUNT_PW }}
         run: |
           if [ "${{ needs.detect-changes.outputs.e2e_all }}" = "true" ]; then
             pnpm exec playwright test

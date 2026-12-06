@@ -44,8 +44,11 @@ fi
 
 # ── 4. 상품 목록 렌더링 ──
 ab_open "${SHOP_URL}/products"
-sleep 3
-assert_visible_any "상품 목록 렌더링" "product" "검색 결과가 없습니다"
+if ab wait --fn 'document.querySelector("main a[href^=\"/product/\"]")?.getBoundingClientRect().height > 0'; then
+  pass "상품 목록에 상세로 이동할 수 있는 상품 링크가 표시됨"
+else
+  fail "판매 상품 상세 링크를 찾지 못함"
+fi
 
 ab_close
 
