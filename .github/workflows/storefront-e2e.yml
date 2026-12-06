@@ -1,0 +1,52 @@
+name: Storefront E2E
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ci/storefront-*']
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/shop/**'
+      - 'packages/shared/**'
+      - 'playwright/storefront/**'
+      - '.github/workflows/storefront-e2e.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  storefront:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      NEXT_PUBLIC_BASE_URL: http://127.0.0.1:3000
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:3000
+      SHOP_URL: http://127.0.0.1:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm --filter shop build
+      - name: Test the standalone build
+        run: |
+          bundle=apps/shop/.next/standalone/apps/shop
+          cp -R apps/shop/.next/static "$bundle/.next/static"
+          cp -R apps/shop/public "$bundle/public"
+          HOSTNAME=127.0.0.1 PORT=3000 node "$bundle/server.js" &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          curl --retry 30 --retry-connrefused --retry-delay 1 --fail --silent --output /dev/null "$SHOP_URL/login"
+          pnpm exec playwright test -c playwright/storefront/playwright.config.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: storefront-traces
+          path: test-results/**/trace.zip
+          retention-days: 7
