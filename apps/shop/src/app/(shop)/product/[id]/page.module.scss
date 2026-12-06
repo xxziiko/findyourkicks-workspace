@@ -1,27 +1,30 @@
 .detail {
   @include flex-col;
-  gap: 3rem;
-  padding: 10rem 0;
+  gap: clamp(3rem, 6vw, 5rem);
   width: 100%;
+  padding: clamp(1rem, 3vw, 2.5rem) 0 4rem;
 }
 
 .detail__top {
-  @include split-layout(3rem, 0, 1024px);
-}
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
 
-.detail__divider {
-  @media (min-width: 1024px) {
-    border-left: 1px solid #dedede;
+  @include desktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
   }
 }
 
 .image__box {
-  @include sticky-base(10rem);
-  align-self: flex-start;
+  display: block;
+  width: min(100%, 35rem);
+  aspect-ratio: 1;
+  justify-self: center;
 
-  @media (max-width: 1024px) {
-    @include flex-center;
-    position: inherit;
+  @include desktop {
+    @include sticky-base(8rem);
     width: 100%;
   }
 }

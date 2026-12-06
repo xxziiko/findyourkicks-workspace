@@ -5,45 +5,16 @@ import styles from './page.module.scss';
 
 export default function DetailLoading() {
   return (
-    <div className={styles.detail}>
-      <div className={styles.image__box}>
-        <Skeleton width="24rem" height="24rem" />
-      </div>
-
-      <div className={styles.detail__divider} />
-
-      <ContentSkeleton />
-    </div>
-  );
-}
-
-function ContentSkeleton() {
-  return (
-    <div className={contentStyles.content}>
-      <div className={contentStyles.content__top}>
-        <div>
-          <Skeleton className={contentStyles['content__top_text--brand']} />
-          <Skeleton className={contentStyles['content__top_text--price']} />
-        </div>
-      </div>
-
-      <div>
-        <Skeleton />
-        <Skeleton className={contentStyles['content__top_text--subtitle']} />
-      </div>
-
-      <div className={contentStyles.content__top_options}>
-        <Skeleton width={608} height={106} />
-      </div>
-
-      <div className={contentStyles.content__bottom}>
-        <div className={contentStyles.content__bottom_wrapper}>
-          <Skeleton width={608} height={64} />
-        </div>
-
-        <div className={contentStyles.content__bottom_buttons}>
-          <Skeleton width={608} height={41} />
-          <Skeleton width={608} height={41} />
+    <div className={styles.detail} aria-busy="true" aria-label="상품 로딩 중">
+      <div className={styles.detail__top}>
+        <Skeleton containerClassName={styles.image__box} height="100%" inline />
+        <div className={contentStyles.content}>
+          <div>
+            <Skeleton width="24%" />
+            <Skeleton width="85%" height="2rem" />
+            <Skeleton width="32%" />
+          </div>
+          <Skeleton height="3rem" />
         </div>
       </div>
     </div>
