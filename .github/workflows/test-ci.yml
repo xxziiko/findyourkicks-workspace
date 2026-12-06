@@ -128,7 +128,7 @@ jobs:
   qa-shop:
     needs: detect-changes
     if: needs.detect-changes.outputs.shop_changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -176,7 +176,7 @@ jobs:
   qa-admin:
     needs: detect-changes
     if: needs.detect-changes.outputs.admin_changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -222,7 +222,7 @@ jobs:
   e2e-admin:
     needs: detect-changes
     if: needs.detect-changes.outputs.e2e_tags != '' || needs.detect-changes.outputs.e2e_all == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
