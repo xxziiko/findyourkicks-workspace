@@ -1,3 +1,4 @@
+import { formatProductTitle } from '@/features/product/utils/formatProductTitle';
 import { StarRating } from '@/features/review/components';
 import type { RatingSummary } from '@/features/review/types';
 import styles from './Description.module.scss';
@@ -19,32 +20,20 @@ export default function Description({
 }) {
   return (
     <div className={styles.description}>
-      <div>
-        <p className={styles.description__brand}>{brand}</p>
-        <p className={styles.description__price}>
-          {Number(price).toLocaleString()} 원
-        </p>
-      </div>
-
-      <div>
-        <p>{title}</p>
-        {rating && (
-          <div className={styles.description__rating}>
-            <StarRating value={rating.average} readonly size="sm" />
-            <span className={styles.description__ratingScore}>
-              {rating.average.toFixed(1)}
-            </span>
-            <span className={styles.description__ratingCount}>
-              ({rating.count})
-            </span>
-          </div>
-        )}
-        <p className={styles.description__subtitle}>
-          {`${brand} > ${category}`}
-        </p>
-
-        <p className={styles.description__text}>{description}</p>
-      </div>
+      <p className={styles.description__brand}>{brand}</p>
+      <h1 className={styles.description__title}>{formatProductTitle(title)}</h1>
+      <p className={styles.description__price}>
+        {price.toLocaleString('ko-KR')}원
+      </p>
+      {rating && rating.count > 0 && (
+        <div className={styles.description__rating}>
+          <StarRating value={rating.average} readonly size="sm" />
+          <span>{rating.average.toFixed(1)}</span>
+          <span>리뷰 {rating.count}개</span>
+        </div>
+      )}
+      {category && <p className={styles.description__category}>{category}</p>}
+      {description && <p className={styles.description__text}>{description}</p>}
     </div>
   );
 }

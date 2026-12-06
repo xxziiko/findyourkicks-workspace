@@ -3,11 +3,11 @@ import { productQueries } from '@/features/product/hooks/queries/productQueries'
 import useProductList from '@/features/product/hooks/useProductList';
 import type { ProductFilters, SortOption } from '@/features/product/types';
 import { useQuery } from '@tanstack/react-query';
-import Link from 'next/link';
 import { useState } from 'react';
 import { FilterChips } from './FilterChips';
 import { FilterPanel } from './FilterPanel';
 import ProductCardBtn from './ProductCardBtn';
+import cardStyles from './ProductCardBtn.module.scss';
 import styles from './ProductSearchPage.module.scss';
 import { SearchBar } from './SearchBar';
 import { SortSelect } from './SortSelect';
@@ -85,21 +85,17 @@ export function ProductSearchPage() {
         onClear={clearFilters}
       />
 
-      <div className={styles.grid}>
+      <div className={cardStyles.grid}>
         {productList.map(({ productId, image, brand, title, price }) => (
-          <Link
-            href={`/product/${productId}`}
+          <ProductCardBtn
             key={productId}
-            className={styles.grid__item}
-          >
-            <ProductCardBtn
-              src={image}
-              brand={brand}
-              title={title}
-              price={price}
-              onAllImageLoad={handleImageLoad}
-            />
-          </Link>
+            productId={productId}
+            src={image}
+            brand={brand}
+            title={title}
+            price={price}
+            onAllImageLoad={handleImageLoad}
+          />
         ))}
       </div>
 

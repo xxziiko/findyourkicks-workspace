@@ -36,23 +36,6 @@
   }
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-
-  @include tablet {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  }
-
-  @include desktop {
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  }
-
-  &__item {
-    @include flex-center;
-  }
-}
-
 .empty {
   text-align: center;
   padding: 48px 0;
