@@ -3,11 +3,11 @@
   border: 1px solid $gray-light;
   border-radius: $radius-xs;
   font-size: $font-sm;
-  background-color: $secondary;
+  background-color: var(--background);
   cursor: pointer;
   outline: none;
 
   &:focus {
-    border-color: $primary;
+    border-color: var(--foreground);
   }
 }

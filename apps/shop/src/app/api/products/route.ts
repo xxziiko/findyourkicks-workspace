@@ -65,29 +65,18 @@ export async function GET(request: Request) {
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
-  // 사이즈 필터: inventory 서브쿼리
-  let filteredProductIds: string[] | null = null;
-  if (sizes && sizes.length > 0) {
-    const { data: sizeItems } = await supabase
-      .from('inventory')
-      .select('product_id')
-      .in('size', sizes)
-      .gt('stock', 0);
-
-    if (!sizeItems || sizeItems.length === 0) {
-      return NextResponse.json([]);
-    }
-
-    filteredProductIds = [...new Set(sizeItems.map((i) => i.product_id))];
-  }
-
-  let query = supabase
-    .from('product_with_details')
-    .select('*')
-    .eq('status', 'selling');
+  const catalog = supabase.from('product_with_details');
+  let query = sizes?.length
+    ? catalog
+        .select('*, inventory!inner(size)')
+        .in('inventory.size', sizes)
+        .gt('inventory.stock', 0)
+    : catalog.select('*');
+  query = query.eq('status', 'selling');
 
   if (q) {
-    query = query.or(`title.ilike.%${q}%,brand.ilike.%${q}%`);
+    const pattern = `"%${q.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}%"`;
+    query = query.or(`title.ilike.${pattern},brand.ilike.${pattern}`);
   }
 
   if (brands && brands.length > 0) {
@@ -106,10 +95,6 @@ export async function GET(request: Request) {
     query = query.lte('price', maxPrice);
   }
 
-  if (filteredProductIds) {
-    query = query.in('product_id', filteredProductIds);
-  }
-
   switch (sort) {
     case 'price_asc':
       query = query.order('price', { ascending: true });
@@ -118,13 +103,11 @@ export async function GET(request: Request) {
       query = query.order('price', { ascending: false });
       break;
     default:
-      query = query
-        .order('created_at', { ascending: false })
-        .order('product_id', { ascending: true });
+      query = query.order('created_at', { ascending: false });
       break;
   }
 
-  query = query.range(from, to);
+  query = query.order('product_id', { ascending: true }).range(from, to);
 
   const { data: products, error } = await query;
 
@@ -132,10 +115,12 @@ export async function GET(request: Request) {
     return NextResponse.json({ error }, { status: 500 });
   }
 
-  const response = products.map(({ product_id, ...product }) => ({
-    productId: product_id,
-    ...product,
-  }));
+  const response = products.map(
+    ({ product_id, inventory: _inventory, ...product }) => ({
+      productId: product_id,
+      ...product,
+    }),
+  );
 
   return NextResponse.json(response);
 }

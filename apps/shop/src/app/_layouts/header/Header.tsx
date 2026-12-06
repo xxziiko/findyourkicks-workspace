@@ -14,45 +14,38 @@ export function Header() {
 
   return (
     <header className={styles.header}>
-      <Link href="/">
+      <Link href={PATH.home} aria-label="FindYourKicks 홈">
         <Image
           src="/images/findyourkicks.png"
           width={200}
           height={30}
-          alt="logo"
-          className={styles.header__logo}
+          alt=""
+          className={styles.logo}
         />
       </Link>
-
-      <div className={styles.tabs}>
-        <Link href={PATH.product}>SHOP</Link>
-
-        {userEmail && (
-          <div className={styles.tabs}>
-            <p className={styles.tabs__user}>{userEmail.split('@')[0]}님</p>
-            <Link href={PATH.myOrders}>MY PAGE</Link>
+      <nav aria-label="쇼핑 메뉴" className={styles.nav}>
+        <Link className={styles.browse} href={PATH.product}>
+          전체 상품
+        </Link>
+        {userEmail ? (
+          <>
+            <span className={styles.user}>{userEmail.split('@')[0]}님</span>
+            <Link href={PATH.myOrders}>내 주문</Link>
             <CartNavBtn />
-          </div>
+            <button
+              onClick={async () => {
+                await handleLogout();
+                router.push(PATH.home);
+              }}
+              type="button"
+            >
+              로그아웃
+            </button>
+          </>
+        ) : (
+          <Link href={PATH.login}>로그인</Link>
         )}
-
-        {userEmail && (
-          <button
-            onClick={() => {
-              handleLogout();
-              router.push(PATH.home);
-            }}
-            type="button"
-          >
-            LOGOUT
-          </button>
-        )}
-
-        {!userEmail && (
-          <div className={styles['tabs__tab--bold']}>
-            <Link href={PATH.login}>LOGIN</Link>
-          </div>
-        )}
-      </div>
+      </nav>
     </header>
   );
 }

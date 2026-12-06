@@ -19,7 +19,8 @@ export default function QuantityController({
     <div className={styles.controller}>
       <Button
         onClick={() => onQuantityChange(id, quantity - 1)}
-        disabled={!quantity}
+        aria-label={`${inventory.size}mm 수량 줄이기`}
+        disabled={quantity <= 1}
         variant="secondary"
         radius
         size="small"
@@ -30,7 +31,8 @@ export default function QuantityController({
       <p>{quantity}</p>
       <Button
         onClick={() => onQuantityChange(id, quantity + 1)}
-        disabled={quantity === inventory.stock}
+        aria-label={`${inventory.size}mm 수량 늘리기`}
+        disabled={quantity >= inventory.stock}
         variant="secondary"
         radius
         size="small"

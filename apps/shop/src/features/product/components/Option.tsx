@@ -1,47 +1,46 @@
 import type { InventoryItem, SelectedOption } from '@/features/product/types';
 import { QuantityController } from '@/shared/components';
-import { CircleX } from 'lucide-react';
+import { X } from 'lucide-react';
 import { memo } from 'react';
 import styles from './Option.module.scss';
 
 interface OptionProps extends SelectedOption {
   price: number;
-  inventory: InventoryItem[];
+  inventory: InventoryItem;
   onDelete: (id: string) => void;
   onQuantityChange: (id: string, quantity: number) => void;
 }
 
-const Option = ({
+function Option({
   size,
   quantity,
   price,
-  onDelete,
   inventory,
-  ...props
-}: OptionProps) => {
+  onDelete,
+  onQuantityChange,
+}: OptionProps) {
   return (
-    <li key={size} className={styles.option}>
-      <p className={styles.option__size}>{size}</p>
+    <li className={styles.option}>
+      <strong className={styles.size}>{size}mm</strong>
       <QuantityController
-        {...props}
         id={size}
         quantity={quantity}
-        inventory={inventory.filter((item) => item.size === size)[0]}
+        inventory={inventory}
+        onQuantityChange={onQuantityChange}
       />
-
-      <div className={styles.option__price_box}>
-        <p className={styles.option__price}>
-          {(price * quantity).toLocaleString()} 원
-        </p>
-
-        <CircleX
-          className={styles['option__button--delete']}
-          width={18}
-          onClick={() => onDelete(size)}
-        />
-      </div>
+      <span className={styles.price}>
+        {(price * quantity).toLocaleString('ko-KR')}원
+      </span>
+      <button
+        type="button"
+        className={styles.remove}
+        aria-label={`${size}mm 선택 삭제`}
+        onClick={() => onDelete(size)}
+      >
+        <X size={16} aria-hidden="true" />
+      </button>
     </li>
   );
-};
+}
 
 export default memo(Option);
