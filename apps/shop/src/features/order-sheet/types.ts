@@ -1,4 +1,4 @@
-import { userAddressSchema } from '@/features/user/address';
+import { userAddressSchema } from '@/features/user/address/types';
 import { z } from 'zod';
 
 const orderProductSchema = z.object({
