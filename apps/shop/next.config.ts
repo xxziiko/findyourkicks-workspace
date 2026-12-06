@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
       },
     ],
     formats: ['image/webp'],
-    deviceSizes: [380],
+    deviceSizes: [380, 640, 960, 1280],
     imageSizes: [32, 128, 256],
     minimumCacheTTL: 60 * 60 * 24 * 365,
   },

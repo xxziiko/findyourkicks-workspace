@@ -1,3 +1,4 @@
+import { QueryClient } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
 
 const fetchCartListMock = vi.fn();
@@ -14,7 +15,7 @@ describe('cartQueries.list', () => {
     fetchCartListMock.mockResolvedValue([]);
 
     const options = cartQueries.list({ headers: { cookie: 'sid=abc' } });
-    await options.queryFn({} as Parameters<typeof options.queryFn>[0]);
+    await new QueryClient().fetchQuery(options);
 
     expect(fetchCartListMock).toHaveBeenCalledWith({
       headers: { cookie: 'sid=abc' },
