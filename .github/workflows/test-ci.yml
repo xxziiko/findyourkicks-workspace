@@ -72,6 +72,12 @@ jobs:
               - 'supabase/functions/products/**'
             e2e_returns:
               - 'apps/admin/src/features/returns/**'
+              - 'playwright/tests/admin/returns-actions.spec.ts'
+              - 'playwright/fixtures/pendingReturn.ts'
+              - 'scripts/qa/run-local-returns.sh'
+              - 'scripts/qa/fixtures/returns-base.sql'
+              - 'supabase/migrations/**'
+              - '.github/workflows/returns-e2e.yml'
               - 'supabase/functions/admin/**'
             e2e_dashboard:
               - 'apps/admin/src/pages/Dashboard.tsx'
@@ -255,14 +261,11 @@ jobs:
         run: npx wait-on http://localhost:5173 --timeout 120000
 
       - name: Run Playwright E2E (domain-scoped)
-        env:
-          E2E_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          TEST_ACCOUNT_PW: ${{ secrets.TEST_ACCOUNT_PW }}
         run: |
           if [ "${{ needs.detect-changes.outputs.e2e_all }}" = "true" ]; then
-            pnpm exec playwright test
+            pnpm exec playwright test --grep-invert @return-actions
           else
-            pnpm exec playwright test --grep "${{ needs.detect-changes.outputs.e2e_tags }}"
+            pnpm exec playwright test --grep-invert @return-actions --grep "${{ needs.detect-changes.outputs.e2e_tags }}"
           fi
 
       - name: Upload Playwright report
@@ -272,6 +275,11 @@ jobs:
           name: playwright-report-pr-${{ github.event.pull_request.number }}
           path: playwright-report/
           retention-days: 7
+
+  e2e-returns:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.e2e_all == 'true' || contains(needs.detect-changes.outputs.e2e_tags, '@returns')
+    uses: ./.github/workflows/returns-e2e.yml
 
   vitest:
     needs: detect-changes

@@ -14,6 +14,9 @@ on:
   workflow_dispatch:         # 수동 실행 (브랜치/태그 지정 가능)
 
 jobs:
+  e2e-returns:
+    uses: ./.github/workflows/returns-e2e.yml
+
   e2e-full:
     runs-on: ubuntu-24.04
     env:
@@ -51,10 +54,7 @@ jobs:
         run: npx wait-on http://localhost:5173 --timeout 120000
 
       - name: Run full Playwright E2E suite
-        env:
-          E2E_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          TEST_ACCOUNT_PW: ${{ secrets.TEST_ACCOUNT_PW }}
-        run: pnpm exec playwright test --reporter=html,github
+        run: pnpm exec playwright test --grep-invert @return-actions --reporter=html,github
 
       - name: Upload Playwright report
         uses: actions/upload-artifact@v4
