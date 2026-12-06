@@ -1,20 +1,12 @@
 .image {
   position: relative;
+  width: 100%;
+  aspect-ratio: 1;
   overflow: hidden;
-  border-radius: $radius-base;
+  border-radius: $radius-xs;
+  background-color: #f5f5f5;
 
-  @include tablet {
-    width: 200px;
-    height: 200px;
-  }
-
-  @include desktop {
-    width: 230px;
-    height: 230px;
-  }
-
-  @include mobile {
-    width: 180px;
-    height: 180px;
+  img {
+    object-fit: contain;
   }
 }

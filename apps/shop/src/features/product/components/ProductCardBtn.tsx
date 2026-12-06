@@ -1,8 +1,11 @@
-import { ProductImage } from '@/features/product';
-import React from 'react';
+import Link from 'next/link';
+import { memo } from 'react';
+import { formatProductTitle } from '../utils/formatProductTitle';
 import styles from './ProductCardBtn.module.scss';
+import ProductImage from './ProductImage';
 
 interface ProductCardBtnProps {
+  productId: string;
   src: string;
   brand: string;
   title: string;
@@ -10,31 +13,22 @@ interface ProductCardBtnProps {
   onAllImageLoad: () => void;
 }
 
-const ProductCardBtn = ({
+function ProductCardBtn({
+  productId,
   title,
   src,
   brand,
   price,
   onAllImageLoad,
-}: ProductCardBtnProps) => {
+}: ProductCardBtnProps) {
   return (
-    <button type="button" className={styles.card}>
-      <div className={styles.card__content}>
-        <ProductImage
-          src={src}
-          alt="product"
-          priority
-          onLoad={onAllImageLoad}
-        />
-        <div className={styles.card__details}>
-          <p className={styles['card__details--brand']}>{brand}</p>
-          <p>{title.replace(/(<b>|<\/b>)/g, '')}</p>
-        </div>
-      </div>
-
-      <p className={styles.card__price}>{Number(price).toLocaleString()} 원</p>
-    </button>
+    <Link className={styles.card} href={`/product/${productId}`}>
+      <ProductImage src={src} alt="" priority onLoad={onAllImageLoad} />
+      <p className={styles.brand}>{brand}</p>
+      <p className={styles.title}>{formatProductTitle(title)}</p>
+      <p className={styles.price}>{price.toLocaleString('ko-KR')}원</p>
+    </Link>
   );
-};
+}
 
-export default React.memo(ProductCardBtn);
+export default memo(ProductCardBtn);
