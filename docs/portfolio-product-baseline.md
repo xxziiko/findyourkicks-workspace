@@ -17,3 +17,11 @@
 | 하이 플랫폼 | [Chelsea Massengill · Unsplash 원본](https://unsplash.com/photos/person-wearing-black-and-white-high-top-sneakers-KBgL_QA11xQ) | [Supabase WebP](https://jrigsmyeoxklbottbscz.supabase.co/storage/v1/object/public/products/chelsea-massengill-KBgL_QA11xQ-unsplash_1_11zon.webp?width=380&height=380&quality=80&format=webp) | 200 · 3872×2592. 흑백 하이톱 착용 장면 |
 
 두 이미지 모두 Unsplash 원본 ID와 촬영자를 조회해 무료 사진임을 확인했고, 동일 비율로 축소해 카탈로그 파일과 대조했다. 상업적 사용을 포함하는 사진 이용 조건은 [Unsplash License](https://unsplash.com/license)에서 확인할 수 있다. 카탈로그 모델명은 DB 값이며 촬영자 설명은 브랜드 수준이다. 두 사진을 각 모델의 공식 제품컷으로 소개하거나, 이미지에서 추정한 색상을 공식 컬러명으로 단정하지 않는다.
+
+## 실제 화면 검증
+
+2026-12-06에 로컬 프로덕션 빌드와 실제 공개 카탈로그를 연결해 Chromium 380px·1280px에서 확인했다. 목록 카드로 두 모델의 상세를 각각 열고 상품명·원화 가격 일치, 이미지 디코딩, 사진 전체 표시와 가로 넘침 없음을 확인했다. 두 모델의 270mm 버튼은 선택 가능했고, 하이 리이슈의 260mm는 비활성 상태였다. 홈 카드에서도 같은 이름의 상품 상세가 열렸다.
+
+내부 비교 자료는 [A 카드](qa/storefront-1-1/card-a-380.jpg), [B 후보 카드](qa/storefront-1-1/card-b-380.jpg), [모바일 상세](qa/storefront-1-1/detail-a-380.jpg), [데스크톱 상세](qa/storefront-1-1/detail-b-1280.jpg)에 보관한다.
+
+홈의 다른 상품 이미지 요청 중 HTTP 400도 관찰했다. 위 두 기준 상품 이미지는 정상 로드됐으며 홈 전체 이미지 점검은 1.2·1.5에서 진행한다.
