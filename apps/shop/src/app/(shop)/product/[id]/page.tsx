@@ -27,7 +27,7 @@ export default async function DetailPage({
               alt={formatProductTitle(productDetail.title)}
               width="100%"
               height="100%"
-              sizes="(min-width: 1280px) 584px, (min-width: 1024px) 48vw, (min-width: 624px) 560px, calc(100vw - 4rem)"
+              sizes="(min-width: 28rem) 24rem, calc(100vw - 4rem)"
               priority
             />
           </div>

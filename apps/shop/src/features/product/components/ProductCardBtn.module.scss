@@ -1,21 +1,28 @@
 .grid {
+  --photo-width: 180px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--photo-width)), 1fr));
+  justify-items: center;
+  row-gap: 24px;
 
   @include tablet {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px 20px;
+    --photo-width: 200px;
+    row-gap: 32px;
   }
 
   @include desktop {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --photo-width: 230px;
   }
+}
+
+.sectionGrid {
+  composes: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--photo-width)), 1fr));
 }
 
 .card {
   @include flex-col;
-  min-width: 0;
+  width: min(100%, var(--photo-width));
   text-align: left;
 
   &:focus-visible {
