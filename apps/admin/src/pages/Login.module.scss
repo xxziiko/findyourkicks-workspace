@@ -31,21 +31,6 @@
   }
 }
 
-.test__container {
-  padding: 24px 0;
-}
-
-.test__item {
-  @include flex-item;
-  gap: 12px;
-}
-
-.item__label {
-  width: 100px;
-  font-size: $font-s;
-  font-weight: 500;
-}
-
 .form {
   @include flex-col;
   justify-content: space-between;

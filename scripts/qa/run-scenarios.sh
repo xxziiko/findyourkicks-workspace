@@ -11,7 +11,7 @@
 #
 # Env:   SHOP_URL  (default: http://localhost:3000)
 #        ADMIN_URL (default: http://localhost:5173)
-#        TEST_ACCOUNT_PW
+#        SHOP_QA_EMAIL, SHOP_QA_PASSWORD (비공개 QA 사용자)
 # ─────────────────────────────────────────────────────────
 
 set -uo pipefail

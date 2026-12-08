@@ -24,7 +24,6 @@ export const USER_ENDPOINTS = {
 
 export const AUTH_ENDPOINTS = {
   auth: ROOT_AUTH,
-  signInWithTestAccount: path(ROOT_AUTH, '/test-account'),
   signInWithGoogle: path(ROOT_AUTH, '/google'),
   signInWithKakao: path(ROOT_AUTH, '/kakao'),
   signOut: path(ROOT_AUTH, '/signout'),

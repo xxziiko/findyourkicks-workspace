@@ -13,8 +13,4 @@ export const signInWithKakao = async (next = '/') => {
   );
 };
 
-export const signInWithTestAccount = async () => {
-  return await api.post(AUTH_ENDPOINTS.signInWithTestAccount);
-};
-
 export const signOutUser = async () => await api.post(AUTH_ENDPOINTS.signOut);

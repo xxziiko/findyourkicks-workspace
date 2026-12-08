@@ -111,25 +111,18 @@ ab_close() {
 # ─────────────────────────────────────────────────────────
 
 ab_login_shop() {
-  ab_open "${SHOP_URL}/login"
-  ab find role button click --name "테스트 계정으로 로그인"
-  # 리다이렉트 대기
-  local retries=0
-  while [ $retries -lt 15 ]; do
-    local url
-    url=$(ab_get_url 2>/dev/null || echo "")
-    if echo "$url" | grep -qv "/login"; then
-      return 0
-    fi
-    sleep 1
-    retries=$((retries + 1))
-  done
-  return 1
+  local state
+  state=$(mktemp) || return 1
+  if ! node apps/shop/scripts/qa-session.mjs "$state" || ! ab --state "$state" open "$SHOP_URL"; then
+    rm -f "$state"
+    return 1
+  fi
+  rm -f "$state"
 }
 
 ab_login_admin() {
-  local email="${1:-admin@example.com}"
-  local password="${2:-admin123}"
+  local email="${ADMIN_EMAIL:?비공개 QA 관리자 이메일 필요}"
+  local password="${ADMIN_PASSWORD:?비공개 QA 관리자 비밀번호 필요}"
 
   ab_open "${ADMIN_URL}/login"
   ab find label "이메일" fill "$email"

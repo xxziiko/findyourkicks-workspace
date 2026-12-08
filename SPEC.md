@@ -118,7 +118,6 @@ delivered → exchange_requested → exchange_approved → shipped_again (교환
 
 ### Shop
 - OAuth 로그인: Google, Kakao (Supabase Auth)
-- 테스트 계정 로그인 (개발 환경)
 - 로그아웃
 
 ### Admin

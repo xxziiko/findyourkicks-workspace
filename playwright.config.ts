@@ -14,7 +14,7 @@ export default defineConfig({
 
   use: {
     baseURL: 'http://localhost:5173',
-    trace: 'on-first-retry',
+    trace: 'off', // 인증된 요청의 쿠키와 헤더가 리포트에 남지 않도록 한다.
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
@@ -23,6 +23,7 @@ export default defineConfig({
     // Auth setup: 로그인 상태를 한 번만 저장
     {
       name: 'setup',
+      use: { video: 'off', screenshot: 'off' },
       testDir: './playwright/auth',
       testMatch: /admin\.setup\.ts/,
     },

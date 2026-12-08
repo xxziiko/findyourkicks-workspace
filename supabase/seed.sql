@@ -3,7 +3,7 @@
 -- ==============================================
 -- 멱등성: ON CONFLICT (pk) DO NOTHING
 -- 상대 시간: NOW()-INTERVAL 사용 (하드코딩 없음)
--- user_id: auth.users에서 test@test.com 조회
+-- 사용자별 데이터는 findyourkicks.qa_user_id 지정 시 적용
 
 -- -----------------------------------------------
 -- 1. 상품 (products)
@@ -22,12 +22,21 @@ VALUES
 ON CONFLICT (product_id, size) DO NOTHING;
 
 -- -----------------------------------------------
+-- 사용자별 더미 데이터는 명시적으로 지정한 개발 DB의 QA 사용자에게만 연결한다.
+DO $$
+DECLARE
+  qa_user_id uuid := nullif(current_setting('findyourkicks.qa_user_id', true), '')::uuid;
+BEGIN
+  IF qa_user_id IS NULL THEN RETURN; END IF;
+  IF NOT EXISTS (SELECT 1 FROM auth.users WHERE id = qa_user_id) THEN
+    RAISE EXCEPTION 'QA user does not exist';
+  END IF;
 -- 3. 배송지 (user_addresses)
 -- -----------------------------------------------
 INSERT INTO public.user_addresses (address_id, user_id, receiver_name, receiver_phone, address, message, is_default)
 VALUES (
   '00000000-0000-0000-0002-000000000001',
-  (SELECT id FROM auth.users WHERE email = 'test@test.com'),
+  qa_user_id,
   'QA 테스터',
   '010-0000-0000',
   '서울특별시 강남구 테스트로 1',
@@ -44,7 +53,7 @@ VALUES
   -- 취소 E2E용: paid 상태
   (
     '00000000-0000-0000-0004-000000000001',
-    (SELECT id FROM auth.users WHERE email = 'test@test.com'),
+    qa_user_id,
     '00000000-0000-0000-0002-000000000001',
     100000,
     'paid',
@@ -54,7 +63,7 @@ VALUES
   -- 취소 E2E용: preparing 상태
   (
     '00000000-0000-0000-0004-000000000002',
-    (SELECT id FROM auth.users WHERE email = 'test@test.com'),
+    qa_user_id,
     '00000000-0000-0000-0002-000000000001',
     100000,
     'preparing',
@@ -64,7 +73,7 @@ VALUES
   -- 반품 E2E용: 3일 전 delivered (기간 내)
   (
     '00000000-0000-0000-0004-000000000003',
-    (SELECT id FROM auth.users WHERE email = 'test@test.com'),
+    qa_user_id,
     '00000000-0000-0000-0002-000000000001',
     100000,
     'delivered',
@@ -74,7 +83,7 @@ VALUES
   -- 반품 불가 확인: 8일 전 delivered (기간 초과)
   (
     '00000000-0000-0000-0004-000000000004',
-    (SELECT id FROM auth.users WHERE email = 'test@test.com'),
+    qa_user_id,
     '00000000-0000-0000-0002-000000000001',
     100000,
     'delivered',
@@ -84,7 +93,7 @@ VALUES
   -- 취소/반품 불가 확인: shipping 상태
   (
     '00000000-0000-0000-0004-000000000005',
-    (SELECT id FROM auth.users WHERE email = 'test@test.com'),
+    qa_user_id,
     '00000000-0000-0000-0002-000000000001',
     100000,
     'shipping',
@@ -94,7 +103,7 @@ VALUES
   -- Admin 승인/거부용: return_requested 상태
   (
     '00000000-0000-0000-0004-000000000006',
-    (SELECT id FROM auth.users WHERE email = 'test@test.com'),
+    qa_user_id,
     '00000000-0000-0000-0002-000000000001',
     100000,
     'return_requested',
@@ -104,7 +113,7 @@ VALUES
   -- Admin 교환 승인용: exchange_requested 상태
   (
     '00000000-0000-0000-0004-000000000007',
-    (SELECT id FROM auth.users WHERE email = 'test@test.com'),
+    qa_user_id,
     '00000000-0000-0000-0002-000000000001',
     100000,
     'exchange_requested',
@@ -114,7 +123,7 @@ VALUES
   -- 리뷰 E2E용: 2일 전 delivered
   (
     '00000000-0000-0000-0004-000000000008',
-    (SELECT id FROM auth.users WHERE email = 'test@test.com'),
+    qa_user_id,
     '00000000-0000-0000-0002-000000000001',
     100000,
     'delivered',
@@ -184,3 +193,6 @@ VALUES
     'requested'
   )
 ON CONFLICT (return_id) DO NOTHING;
+
+END;
+$$;

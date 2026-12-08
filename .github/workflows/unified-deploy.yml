@@ -24,7 +24,6 @@ env:
   SHOP_BASE_URL: ${{ secrets.SHOP_BASE_URL }}
   TOSS_CLIENT_KEY: ${{ secrets.TOSS_CLIENT_KEY }}
   TOSS_SECRET_KEY: ${{ secrets.TOSS_SECRET_KEY }}
-  TEST_ACCOUNT_PW: ${{ secrets.TEST_ACCOUNT_PW }}
 
 jobs:
   # 변경사항 감지
@@ -104,7 +103,6 @@ jobs:
           echo "NEXT_PUBLIC_BASE_URL=${{ env.SHOP_BASE_URL }}" >> apps/shop/.env
           echo "NEXT_PUBLIC_TOSS_CLIENT_KEY=${{ env.TOSS_CLIENT_KEY }}" >> apps/shop/.env
           echo "TOSS_SECRET_KEY=${{ env.TOSS_SECRET_KEY }}" >> apps/shop/.env
-          echo "TEST_ACCOUNT_PW=${{ env.TEST_ACCOUNT_PW }}" >> apps/shop/.env
         working-directory: ${{ github.workspace }}
 
       - name: Log in to Docker Hub
@@ -278,12 +276,11 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install agent-browser
-        run: npm install -g agent-browser && agent-browser install --with-deps
-
       - name: Run post-deploy smoke tests
         env:
           SHOP_URL: ${{ secrets.SHOP_BASE_URL }}
           ADMIN_URL: ${{ secrets.ADMIN_BASE_URL }}
-          TEST_ACCOUNT_PW: ${{ secrets.TEST_ACCOUNT_PW }}
-        run: bash scripts/qa/run-scenarios.sh all
+        run: |
+          curl --fail --silent --show-error --output /dev/null "$SHOP_URL/login"
+          curl --fail --silent --show-error --output /dev/null "$ADMIN_URL/login"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' --request POST "$SHOP_URL/api/auth/test-account")" = 404
