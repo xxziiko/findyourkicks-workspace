@@ -1,17 +1,15 @@
 .wrapper {
+  @include flex-item;
+  gap: 8px;
   width: 100%;
+  max-width: 32rem;
 }
 
 .input {
-  width: 100%;
-  padding: 10px 16px;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
   border: 1px solid $gray-light;
   border-radius: $radius-xs;
   font-size: $font-sm;
-  outline: none;
-  transition: border-color 0.2s;
-
-  &:focus {
-    border-color: $primary;
-  }
 }

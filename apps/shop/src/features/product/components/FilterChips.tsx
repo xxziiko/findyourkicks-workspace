@@ -1,5 +1,6 @@
 'use client';
 import type { ProductFilters } from '@/features/product/types';
+import { Button } from '@findyourkicks/shared';
 import styles from './FilterChips.module.scss';
 
 interface FilterChipsProps {
@@ -27,7 +28,7 @@ export function FilterChips({ filters, onRemove, onClear }: FilterChipsProps) {
   }
   if (filters.size) {
     for (const s of filters.size) {
-      chips.push({ label: `사이즈: ${s}`, key: 'size', value: s });
+      chips.push({ label: `${s}mm`, key: 'size', value: s });
     }
   }
   if (filters.minPrice !== undefined) {
@@ -47,22 +48,21 @@ export function FilterChips({ filters, onRemove, onClear }: FilterChipsProps) {
 
   return (
     <div className={styles.wrapper}>
-      {chips.map((chip, i) => (
-        <span key={i} className={styles.chip}>
-          {chip.label}
-          <button
-            type="button"
-            className={styles.chip__remove}
-            onClick={() => onRemove(chip.key, chip.value)}
-            aria-label={`${chip.label} 필터 제거`}
-          >
-            ×
-          </button>
-        </span>
+      {chips.map((chip) => (
+        <Button
+          key={`${chip.key}-${chip.value ?? chip.label}`}
+          type="button"
+          variant="primary"
+          size="small"
+          aria-label={`${chip.label} 필터 제거`}
+          onClick={() => onRemove(chip.key, chip.value)}
+        >
+          {chip.label} ×
+        </Button>
       ))}
-      <button type="button" className={styles.clearBtn} onClick={onClear}>
+      <Button type="button" variant="secondary" size="small" onClick={onClear}>
         전체 초기화
-      </button>
+      </Button>
     </div>
   );
 }
