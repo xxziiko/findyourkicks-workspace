@@ -1,6 +1,6 @@
 .option {
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) 28px;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 6px;
   padding: 12px 0;
@@ -18,10 +18,5 @@
   }
   .size {
     font-weight: 600;
-  }
-  .remove {
-    @include flex-center;
-    min-height: 32px;
-    width: 28px;
   }
 }

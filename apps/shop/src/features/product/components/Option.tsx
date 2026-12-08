@@ -1,5 +1,6 @@
 import type { InventoryItem, SelectedOption } from '@/features/product/types';
 import { QuantityController } from '@/shared/components';
+import { Button } from '@findyourkicks/shared';
 import { X } from 'lucide-react';
 import { memo } from 'react';
 import styles from './Option.module.scss';
@@ -31,14 +32,15 @@ function Option({
       <span className={styles.price}>
         {(price * quantity).toLocaleString('ko-KR')}원
       </span>
-      <button
+      <Button
         type="button"
-        className={styles.remove}
+        variant="secondary"
+        size="small"
         aria-label={`${size}mm 선택 삭제`}
         onClick={() => onDelete(size)}
       >
         <X size={16} aria-hidden="true" />
-      </button>
+      </Button>
     </li>
   );
 }

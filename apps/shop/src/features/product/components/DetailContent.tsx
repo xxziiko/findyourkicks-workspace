@@ -5,6 +5,7 @@ import type { ProductDetail } from '@/features/product/types';
 import { useUser } from '@/features/user/hooks';
 import { PATH } from '@/shared/constants';
 import { Button } from '@findyourkicks/shared';
+import { Check } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import useProductOption from '../hooks/useProductOption';
@@ -57,10 +58,12 @@ export default function DetailContent({
                 selectedOptions.find((item) => item.size === size)?.quantity ??
                 0;
               return (
-                <button
+                <Button
                   key={size}
                   type="button"
-                  className={styles.size}
+                  variant={quantity > 0 ? 'primary' : 'secondary'}
+                  size="medium"
+                  icon={quantity > 0 && <Check size={12} aria-hidden="true" />}
                   aria-pressed={quantity > 0}
                   disabled={quantity >= stock}
                   onClick={() => {
@@ -68,8 +71,8 @@ export default function DetailContent({
                     handleSelectSize(size);
                   }}
                 >
-                  <span>{size}mm</span> {stock <= 0 && <small>품절</small>}
-                </button>
+                  {size}mm{stock <= 0 && ' 품절'}
+                </Button>
               );
             })}
           </div>
