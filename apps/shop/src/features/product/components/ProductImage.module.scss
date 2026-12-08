@@ -4,7 +4,7 @@
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: $radius-xs;
-  background-color: #f5f5f5;
+  background-color: $gray-default;
 
   img {
     object-fit: cover;

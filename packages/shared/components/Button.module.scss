@@ -45,6 +45,16 @@
 }
 
 .btn {
+  &-primary:focus-visible,
+  &-secondary:focus-visible,
+  &-label:focus-visible,
+  &-kakao:focus-visible,
+  &-google:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px $secondary;
+  }
+
   &-kakao {
     @include button-layout;
     @include button-variant($primary, none, none);
@@ -75,6 +85,11 @@
     @include button-variant($secondary, none, none, $primary);
     font-size: $font-s;
     border-radius: $radius-xs;
+
+    &[aria-pressed='true']:disabled {
+      color: $secondary;
+      background-color: $primary;
+    }
 
     &--radius {
       border-radius: $radius-sm;
