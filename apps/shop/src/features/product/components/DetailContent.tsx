@@ -5,7 +5,6 @@ import type { ProductDetail } from '@/features/product/types';
 import { useUser } from '@/features/user/hooks';
 import { PATH } from '@/shared/constants';
 import { Button } from '@findyourkicks/shared';
-import { Check } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import useProductOption from '../hooks/useProductOption';
@@ -57,16 +56,18 @@ export default function DetailContent({
               const quantity =
                 selectedOptions.find((item) => item.size === size)?.quantity ??
                 0;
+              const atStockLimit = quantity >= stock;
               return (
                 <Button
                   key={size}
                   type="button"
                   variant={quantity > 0 ? 'primary' : 'secondary'}
                   size="medium"
-                  icon={quantity > 0 && <Check size={12} aria-hidden="true" />}
                   aria-pressed={quantity > 0}
-                  disabled={quantity >= stock}
+                  aria-disabled={atStockLimit}
+                  disabled={stock <= 0}
                   onClick={() => {
+                    if (atStockLimit) return;
                     if (isSuccess || isError) reset();
                     handleSelectSize(size);
                   }}
