@@ -69,6 +69,9 @@ it('lets a visitor select and remove options before login and prevents overselli
   expect(mocks.push).toHaveBeenCalledWith('/login');
   expect(mocks.mutate).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole('button', { name: '270mm 선택 삭제' }));
+  expect(
+    screen.getByRole('button', { name: '270mm', pressed: false }),
+  ).toBeTruthy();
   expect(cart.disabled).toBe(true);
   expect(screen.queryByRole('list', { name: '선택한 사이즈' })).toBeNull();
 });
@@ -77,7 +80,7 @@ it('submits selected options with their stock-bounded quantities', () => {
   mocks.authenticated = true;
   const { rerender } = render(<DetailContent productDetail={product} />);
   fireEvent.click(screen.getByRole('button', { name: '270mm' }));
-  fireEvent.click(screen.getByRole('button', { name: '270mm 선택 1켤레' }));
+  fireEvent.click(screen.getByRole('button', { name: '270mm', pressed: true }));
   fireEvent.click(screen.getByRole('button', { name: '280mm' }));
   rerender(
     <DetailContent

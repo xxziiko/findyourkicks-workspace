@@ -11,7 +11,7 @@ export function ProductSection({
   return (
     <section className={styles.section}>
       <h3 className={styles.title}>{title}</h3>
-      <div className={cardStyles.grid}>
+      <div className={cardStyles.sectionGrid}>
         {products.map(({ productId, image, brand, title, price }) => (
           <ProductCardBtn
             key={productId}

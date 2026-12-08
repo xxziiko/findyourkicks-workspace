@@ -48,7 +48,7 @@ button.size {
     cursor: default;
   }
 
-  &[data-selected='true'] {
+  &[aria-pressed='true'] {
     background: var(--foreground);
     color: var(--background);
     border-color: var(--foreground);

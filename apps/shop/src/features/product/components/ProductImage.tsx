@@ -17,7 +17,7 @@ interface ProductImageProps {
 const ProductImage = ({
   width,
   height,
-  sizes = '(min-width: 1280px) 290px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw',
+  sizes = width ?? '(min-width: 1024px) 230px, (min-width: 768px) 200px, 180px',
   ...props
 }: ProductImageProps) => {
   return (

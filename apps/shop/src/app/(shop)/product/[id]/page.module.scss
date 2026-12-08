@@ -19,12 +19,11 @@
 
 .image__box {
   display: block;
-  width: min(100%, 35rem);
+  width: min(100%, 24rem);
   aspect-ratio: 1;
   justify-self: center;
 
   @include desktop {
     @include sticky-base(8rem);
-    width: 100%;
   }
 }

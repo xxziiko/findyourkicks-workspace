@@ -61,7 +61,7 @@ export default function DetailContent({
                   key={size}
                   type="button"
                   className={styles.size}
-                  data-selected={quantity > 0}
+                  aria-pressed={quantity > 0}
                   disabled={quantity >= stock}
                   onClick={() => {
                     if (isSuccess || isError) reset();
@@ -69,7 +69,6 @@ export default function DetailContent({
                   }}
                 >
                   <span>{size}mm</span> {stock <= 0 && <small>품절</small>}
-                  {quantity > 0 && <small>선택 {quantity}켤레</small>}
                 </button>
               );
             })}
