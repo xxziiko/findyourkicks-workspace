@@ -1,5 +1,5 @@
 export const SECTION_TITLE = {
-  VANS: '언제 어디서나 함께, 반스 시리즈',
-  NIKE: 'Just Do It, Nike 시리즈',
-  ALL: '모든 신발 둘러보기',
+  VANS: 'Vans',
+  NIKE: 'Nike',
+  ALL: '전체 스니커즈',
 } as const;

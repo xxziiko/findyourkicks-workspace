@@ -15,7 +15,8 @@ export const fetchProductsByBrandServer = async (
     .select('*')
     .limit(10)
     .order('product_id', { ascending: true })
-    .eq('brand', brand);
+    .eq('brand', brand)
+    .eq('status', 'selling');
 
   if (error || !products) return [];
 

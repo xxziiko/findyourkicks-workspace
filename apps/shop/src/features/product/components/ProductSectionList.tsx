@@ -1,6 +1,5 @@
 'use client';
 import {
-  ProductListLoading,
   ProductSection,
   SECTION_TITLE,
   useProductList,
@@ -18,21 +17,26 @@ interface ProductSectionListProps {
 }
 
 export function ProductSectionList({ sections }: ProductSectionListProps) {
-  const { allLoaded, handleImageLoad, handleFetchNextPage, productList } =
-    useProductList();
+  const {
+    handleImageLoad,
+    handleFetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    productList,
+  } = useProductList();
 
   return (
     <>
-      {!allLoaded && <ProductListLoading />}
-
-      {sections.map(({ title, products }) => (
-        <ProductSection
-          key={title}
-          title={title}
-          products={products}
-          onAllImageLoad={handleImageLoad}
-        />
-      ))}
+      {sections
+        .filter(({ products }) => products.length > 0)
+        .map(({ title, products }) => (
+          <ProductSection
+            key={title}
+            title={title}
+            products={products}
+            onAllImageLoad={handleImageLoad}
+          />
+        ))}
 
       <ProductSection
         title={SECTION_TITLE.ALL}
@@ -40,13 +44,20 @@ export function ProductSectionList({ sections }: ProductSectionListProps) {
         onAllImageLoad={handleImageLoad}
       />
 
-      <ImpressionArea
-        onImpressionStart={handleFetchNextPage}
-        areaThreshold={0.2}
-        className={styles.loading}
-      >
-        <Loader className={styles.loading__loader} />
-      </ImpressionArea>
+      {hasNextPage && (
+        <ImpressionArea
+          onImpressionStart={handleFetchNextPage}
+          areaThreshold={0.2}
+          className={styles.loading}
+        >
+          {isFetchingNextPage && (
+            <Loader
+              aria-label="상품 불러오는 중"
+              className={styles.loading__loader}
+            />
+          )}
+        </ImpressionArea>
+      )}
     </>
   );
 }

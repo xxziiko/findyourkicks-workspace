@@ -1,0 +1,103 @@
+.banners {
+  width: 100%;
+  aspect-ratio: 1216 / 500;
+  --swiper-pagination-color: #{$secondary};
+  --swiper-pagination-bullet-inactive-color: #{$secondary};
+  --swiper-pagination-bullet-inactive-opacity: 0.5;
+}
+
+.feature {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  color: $secondary;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.info {
+  @include flex-col;
+  position: relative;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(24px, 5vw, 76px);
+  background: linear-gradient(90deg, rgba($primary, 0.82), transparent 83%);
+}
+
+.brand {
+  font-size: $font-sm;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 12px 0;
+  font-size: clamp(36px, 4.8vw, 70px);
+  line-height: 1.08;
+  letter-spacing: -0.065em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  font-size: $font-base;
+  font-variant-numeric: tabular-nums;
+}
+
+.action {
+  @include variant-color($secondary, $primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 12px 20px;
+  border-radius: $radius-sm;
+  font-size: $font-sm;
+  font-weight: 600;
+}
+
+.fallback {
+  padding: 32px 0;
+}
+
+@include mobile {
+  .info {
+    padding: 10px clamp(12px, 4vw, 28px);
+  }
+
+  .brand {
+    font-size: $font-xs;
+  }
+
+  .title {
+    margin: 2px 0;
+    font-size: clamp(20px, 5vw, 36px);
+  }
+
+  .price {
+    font-size: $font-xs;
+  }
+
+  .action {
+    margin-top: 6px;
+    padding: 4px 8px;
+    gap: 4px;
+    font-size: $font-xs;
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}
