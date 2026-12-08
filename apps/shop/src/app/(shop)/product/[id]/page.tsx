@@ -1,5 +1,9 @@
-import { DetailContent, fetchProductById } from '@/features/product';
-import { ProductImage } from '@/features/product';
+import {
+  DetailContent,
+  ProductImage,
+  fetchProductById,
+} from '@/features/product';
+import { formatProductTitle } from '@/features/product/utils/formatProductTitle';
 import { ReviewSection } from '@/features/review/components';
 import { Suspense } from 'react';
 import Loading from './loading';
@@ -17,17 +21,16 @@ export default async function DetailPage({
     <Suspense fallback={<Loading />}>
       <article className={styles.detail}>
         <div className={styles.detail__top}>
-          <figure className={styles.image__box}>
+          <div className={styles.image__box}>
             <ProductImage
               src={productDetail.image}
-              alt="product"
-              width="24rem"
-              height="24rem"
+              alt={formatProductTitle(productDetail.title)}
+              width="100%"
+              height="100%"
+              sizes="(min-width: 28rem) 24rem, calc(100vw - 4rem)"
+              priority
             />
-          </figure>
-
-          <div className={styles.detail__divider} />
-
+          </div>
           <DetailContent productDetail={productDetail} />
         </div>
 

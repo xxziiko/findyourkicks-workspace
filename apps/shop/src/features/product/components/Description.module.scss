@@ -1,38 +1,42 @@
 .description {
-  font-size: $font-sm;
-  padding: 16px 0;
+  @include flex-col;
+  gap: 8px;
+  overflow-wrap: anywhere;
 
   &__brand {
-    font-weight: 600;
-  }
-
-  &__price {
-    padding: 8px 0;
-    font-size: $font-3xl;
+    font-size: $font-sm;
     font-weight: 700;
   }
 
-  &__rating {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 0;
+  &__title {
+    font-size: clamp($font-2xl, 3vw, $font-4xl);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    word-break: keep-all;
   }
 
-  &__ratingScore {
-    font-size: $font-sm;
+  &__price {
+    margin-top: 4px;
+    font-size: $font-xl;
     font-weight: 600;
   }
 
-  &__ratingCount {
+  &__rating {
+    @include flex-item;
+    gap: 6px;
     font-size: $font-sm;
-    color: $gray-dark;
   }
 
-  &__subtitle {
-    padding-bottom: 8px;
-    font-size: $font-s;
-    line-height: 1.5rem;
-    color: #a8a29e;
+  &__category {
+    margin-top: 12px;
+    color: $disabled;
+    font-size: $font-sm;
+  }
+
+  &__text {
+    font-size: $font-base;
+    line-height: 1.65;
+    white-space: pre-line;
   }
 }

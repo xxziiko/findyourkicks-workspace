@@ -1,37 +1,62 @@
+.grid {
+  --photo-width: 180px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--photo-width)), 1fr));
+  justify-items: center;
+  row-gap: 24px;
+
+  @include tablet {
+    --photo-width: 200px;
+    row-gap: 32px;
+  }
+
+  @include desktop {
+    --photo-width: 230px;
+  }
+}
+
+.sectionGrid {
+  composes: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--photo-width)), 1fr));
+}
+
 .card {
   @include flex-col;
+  width: min(100%, var(--photo-width));
   text-align: left;
-  cursor: pointer;
-  padding-bottom: 16px;
 
-  &__content {
-    @include flex-col;
-
-    gap: 12px;
-    height: 100%;
-    padding-bottom: 6px;
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: $radius-xs;
   }
+}
 
-  &__details {
-    p {
-      font-size: $font-s;
-      line-height: 1rem;
-    }
+.brand {
+  margin-top: 12px;
+  font-size: $font-xs;
+  font-weight: 600;
+  line-height: 1.4;
+  color: $disabled;
+  overflow-wrap: anywhere;
 
-    &--brand {
-      font-weight: 800;
-      line-height: 1.25rem;
-    }
+  @media (prefers-color-scheme: dark) {
+    color: $gray-light;
   }
+}
 
-  &__price {
-    font-size: $font-sm;
-    font-weight: 700;
-    line-height: 1.25rem;
-  }
+.title {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  font-size: $font-sm;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
 
-  &__sub {
-    font-size: $font-s;
-    color: #a8a29e;
-  }
+.price {
+  margin-top: auto;
+  font-size: $font-sm;
+  font-weight: 700;
+  line-height: 1.45;
 }

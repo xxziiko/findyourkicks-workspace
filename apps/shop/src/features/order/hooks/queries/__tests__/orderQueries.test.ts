@@ -1,3 +1,4 @@
+import { QueryClient } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
 
 const fetchOrderHistoryMock = vi.fn();
@@ -20,7 +21,7 @@ describe('orderQueries.history', () => {
     const options = orderQueries.history(2, {
       headers: { cookie: 'sid=abc' },
     });
-    await options.queryFn({} as Parameters<typeof options.queryFn>[0]);
+    await new QueryClient().fetchQuery(options);
 
     expect(fetchOrderHistoryMock).toHaveBeenCalledWith(2, {
       headers: { cookie: 'sid=abc' },

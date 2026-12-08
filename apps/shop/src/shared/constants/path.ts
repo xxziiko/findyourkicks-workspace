@@ -1,4 +1,4 @@
-import { path } from '@/shared/utils';
+import { path } from '@/shared/utils/path';
 
 const ROOT_MY = '/my';
 

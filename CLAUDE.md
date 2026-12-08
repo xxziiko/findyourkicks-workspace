@@ -30,6 +30,8 @@ playwright/      # Admin E2E 테스트
 
 ## 코드 컨벤션
 
+Shop·Admin UI를 변경할 때는 [FindYourKicks 스타일 스킬](.agents/skills/findyourkicks-style/SKILL.md)의 공통 컴포넌트·토큰 선택 기준과 UX 보존 규칙을 적용한다.
+
 - **포맷/린트**: Biome (작은따옴표, 2칸 들여쓰기, 세미콜론, trailing comma)
 - **커밋**: 컨벤셔널 커밋 (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`)
 - **피처 구조**: `features/<domain>/{apis.ts, components/, hooks/, types.ts, index.ts}`

@@ -1,6 +1,6 @@
 import { ProductCardBtn } from '@/features/product';
 import type { ProductItem } from '@/features/product/types';
-import Link from 'next/link';
+import cardStyles from './ProductCardBtn.module.scss';
 import styles from './ProductSection.module.scss';
 
 export function ProductSection({
@@ -11,21 +11,17 @@ export function ProductSection({
   return (
     <section className={styles.section}>
       <h3 className={styles.title}>{title}</h3>
-      <div className={styles.list}>
+      <div className={cardStyles.sectionGrid}>
         {products.map(({ productId, image, brand, title, price }) => (
-          <Link
-            href={`/product/${productId}`}
+          <ProductCardBtn
             key={productId}
-            className={styles.item}
-          >
-            <ProductCardBtn
-              src={image}
-              brand={brand}
-              title={title}
-              price={price}
-              onAllImageLoad={onAllImageLoad}
-            />
-          </Link>
+            productId={productId}
+            src={image}
+            brand={brand}
+            title={title}
+            price={price}
+            onAllImageLoad={onAllImageLoad}
+          />
         ))}
       </div>
     </section>
