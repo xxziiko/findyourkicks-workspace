@@ -8,46 +8,44 @@ export default function useProductOption({
 }: {
   productDetail: ProductDetail;
 }) {
-  const [selectedOptions, setSelectedOptions] = useState<SelectedOption[]>([]);
+  const [choices, setChoices] = useState<SelectedOption[]>([]);
+  const selectedOptions = choices.flatMap(({ size, quantity }) => {
+    const item = productDetail.inventory.find((option) => option.size === size);
+    return item && item.stock > 0
+      ? [{ ...item, quantity: Math.min(quantity, item.stock) }]
+      : [];
+  });
   const totalQuantity = selectedOptions.reduce(
     (acc, cur) => acc + cur.quantity,
     0,
   );
 
-  const optionPayload = selectedOptions.map((option) => ({
+  const optionPayload = selectedOptions.map(({ size, quantity }) => ({
     product_id: productDetail.productId,
     price: productDetail.price,
-    ...option,
+    size,
+    quantity,
   }));
 
-  const isOutOfStock = ({
-    stock,
-    selectedSize,
-  }: {
-    stock: number;
-    selectedSize: string;
-  }) => {
-    const currentQuantity =
-      selectedOptions.find(({ size }) => size === selectedSize)?.quantity ?? 0;
-    return stock === currentQuantity;
-  };
-
-  const handleSelectSize = useCallback((id: string) => {
-    setSelectedOptions((prev) => {
-      const targetOption = prev.find((option) => option.size === id);
-      if (targetOption) {
-        return prev.map((option) =>
-          option === targetOption
-            ? { ...option, quantity: option.quantity + 1 }
-            : option,
+  const handleSelectSize = useCallback(
+    (size: string) => {
+      const stock =
+        productDetail.inventory.find((item) => item.size === size)?.stock ?? 0;
+      if (stock < 1) return;
+      setChoices((prev) => {
+        const selected = prev.find((item) => item.size === size);
+        if (!selected) return [...prev, { size, quantity: 1 }];
+        if (selected.quantity >= stock) return prev;
+        return prev.map((item) =>
+          item === selected ? { ...item, quantity: item.quantity + 1 } : item,
         );
-      }
-      return [...prev, { size: id, quantity: 1 }];
-    });
-  }, []);
+      });
+    },
+    [productDetail.inventory],
+  );
 
   const handleDeleteButton = useCallback((id: string) => {
-    setSelectedOptions((prev) => prev.filter((option) => option.size !== id));
+    setChoices((prev) => prev.filter((option) => option.size !== id));
   }, []);
 
   const handleQuantityChange = useCallback(
@@ -56,7 +54,7 @@ export default function useProductOption({
         productDetail.inventory.find((item) => item.size === id)?.stock ?? 0;
 
       if (quantity >= 1 && quantity <= initialStock) {
-        setSelectedOptions((prev) =>
+        setChoices((prev) =>
           prev.map((option) =>
             option.size === id ? { ...option, quantity } : option,
           ),
@@ -67,7 +65,7 @@ export default function useProductOption({
   );
 
   const resetOptions = () => {
-    setSelectedOptions([]);
+    setChoices([]);
   };
 
   return {
@@ -78,6 +76,5 @@ export default function useProductOption({
     handleDeleteButton,
     handleQuantityChange,
     resetOptions,
-    isOutOfStock,
   };
 }

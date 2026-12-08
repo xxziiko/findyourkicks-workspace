@@ -1,45 +1,62 @@
-@mixin layout-base {
-  @include flex-col;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
 .content {
-  @include layout-base;
-
+  @include flex-col;
   min-width: 0;
+  gap: 24px;
+}
 
-  &__top {
-    @include layout-base;
-  }
+.purchase {
+  min-width: 0;
+  border: 0;
 
-  &__bottom {
-    @include layout-base;
-  }
-
-  &__wrapper {
-    @include flex-between;
-    align-items: center;
-
-    padding: 1rem 0;
-
-    &--total {
-      font-weight: 600;
-    }
-
-    &--price {
-      font-size: $font-2xl;
-      font-weight: 700;
-    }
-  }
-
-  &__buttons {
-    @include flex-col;
-    gap: 0.75rem;
+  legend {
+    width: 100%;
+    padding: 20px 0 12px;
+    border-top: 1px solid $gray-light;
+    font-size: $font-base;
+    font-weight: 700;
   }
 }
 
-.options {
-  @include flex-wrap;
-  gap: 1rem;
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: 6px;
+}
+
+.summary {
+  @include flex-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 20px 0 12px;
+  font-size: $font-sm;
+
+  strong {
+    font-size: $font-xl;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.notice {
+  margin: 12px 0 0;
+  font-size: $font-sm;
+  line-height: 1.5;
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+.delivery {
+  padding: 16px 0;
+  border-block: 1px solid $gray-light;
+  font-size: $font-sm;
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  p {
+    margin-top: 8px;
+    line-height: 1.5;
+  }
 }

@@ -1,43 +1,22 @@
-@mixin button-base {
-  border: 1px solid #ddd;
-  padding: 0 0.5rem;
-  border-radius: $radius-xs;
-  cursor: pointer;
-
-  &:disabled {
-    background-color: #e5e7eb;
-    color: #6b7280;
-    cursor: not-allowed;
-  }
-}
-
 .option {
-  @include flex-between;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
   align-items: center;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid $gray-light;
+  font-size: $font-sm;
+  font-variant-numeric: tabular-nums;
 
-  padding: 1.25rem 0;
-  width: 100%;
-  border-bottom: 1px solid #ddd;
-
-  &__size {
-    width: 100%;
+  &:first-child {
+    margin-top: 12px;
   }
 
-  &__button {
-    @include button-base;
-
-    &--delete {
-      cursor: pointer;
-    }
+  .price {
+    text-align: right;
+    overflow-wrap: anywhere;
   }
-
-  &__price {
-    font-weight: bold;
-  }
-
-  &__price_box {
-    @include flex-end;
-    gap: 0.5rem;
-    width: 100%;
+  .size {
+    font-weight: 600;
   }
 }

@@ -31,7 +31,7 @@ export default async function DetailPage({
               priority
             />
           </div>
-          <DetailContent productDetail={productDetail} />
+          <DetailContent key={id} productDetail={productDetail} />
         </div>
 
         <ReviewSection productId={id} rating={productDetail.rating} />
