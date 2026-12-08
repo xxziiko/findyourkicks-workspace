@@ -25,7 +25,9 @@ test('공개 스토어에서 재고를 기준으로 상품을 찾고 수량과 �
 
   await test.step('홈의 대표 상품이 사진과 같은 모델 상세로 연결된다', async () => {
     await page.goto('/');
-    const hero = page.getByRole('link', { name: /상품 상세 보기/ });
+    const hero = page
+      .locator('.swiper-slide-active')
+      .getByRole('link', { name: /하이 리이슈.*상품 상세 보기/ });
     await expect(hero).toHaveAttribute('href', productA);
     await hero
       .locator('img')
