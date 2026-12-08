@@ -1,63 +1,57 @@
+@mixin tab-base {
+  font-size: $font-sm;
+  font-weight: 500;
+  cursor: pointer;
+}
+
 .header {
+  @include flex-between;
   @include layout-root;
   @include sticky-header;
-  @include flex-item;
-  gap: 40px;
-  min-height: 72px;
-  color: $primary;
-  border-bottom: 1px solid $gray-default;
+  align-items: center;
+  height: 112px;
 
-  :is(a, button):focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
+  @include mobile {
+    @include flex-col;
+    justify-content: center;
+  }
+
+  &__logo {
+    @include mobile {
+      width: 110px;
+      height: 20px;
+    }
   }
 }
 
-.logo {
-  display: block;
-  width: clamp(100px, 16vw, 190px);
-  height: auto;
-}
+.tabs {
+  @include tab-base;
+  display: flex;
+  gap: 10px;
 
-.nav {
-  @include flex-item;
-  flex: 1;
-  flex-wrap: wrap;
-  gap: 0 20px;
-  font-size: $font-sm;
+  &__tab {
+    @include tab-base;
+    position: relative;
 
-  > :is(a, button) {
-    @include flex-item;
-    min-height: 44px;
-    white-space: nowrap;
-  }
-}
+    &--bold {
+      @include tab-base;
+      font-weight: 600;
 
-.browse {
-  margin-right: auto;
-  font-weight: 700;
-}
-
-.user {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 20ch;
-}
-
-@include mobile {
-  .header {
-    min-height: 56px;
-    gap: 14px;
-    padding: 0 16px;
+      @include mobile {
+        font-size: $font-lg;
+      }
+    }
   }
 
-  .nav {
-    gap: 0 10px;
-    font-size: $font-xs;
+  @include mobile {
+    font-size: $font-lg;
+    font-weight: 700;
+    padding: 10px 0;
   }
 
-  .user {
-    display: none;
+  &__user {
+    @include mobile {
+      display: none;
+    }
   }
 }
