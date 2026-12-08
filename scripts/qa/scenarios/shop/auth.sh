@@ -13,8 +13,12 @@ scenario_header "Shop 인증 테스트"
 # ── 1. 테스트 계정 로그인 성공 ──
 new_session "qa-shop-auth-login"
 ab_open "${SHOP_URL}/login"
-ab find role button click --name "테스트 계정으로 로그인"
-wait_for_url_change "[^/]/$" 15 || true
+if ab snapshot -i | grep -q '테스트 계정으로 로그인'; then
+  fail "공개 테스트 로그인 버튼 노출"
+fi
+assert_status "POST" "${SHOP_URL}/api/auth/test-account" "404" "공개 테스트 세션 발급 경로 삭제"
+ab_close
+ab_login_shop || { fail "비공개 QA 로그인 실패"; summary; exit 1; }
 assert_url "${SHOP_URL}/?$" "테스트 계정 로그인 → 메인 리다이렉트"
 assert_visible "LOGOUT" "로그인 후 LOGOUT 버튼 표시"
 

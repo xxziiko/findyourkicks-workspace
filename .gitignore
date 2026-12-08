@@ -41,3 +41,6 @@ storageState.json
 .omc
 /qa/
 
+
+# Browser sessions contain credentials.
+/playwright/.auth/

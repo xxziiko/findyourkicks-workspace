@@ -12,13 +12,7 @@ scenario_header "Admin 인증 테스트"
 
 # ── 1. 로그인 성공 → 대시보드 리다이렉트 ──
 new_session "qa-admin-auth-ok"
-ab_open "${ADMIN_URL}/login"
-
-ab find label "이메일" fill "admin@example.com" 2>/dev/null || true
-ab find label "비밀번호" fill "admin123" 2>/dev/null || true
-ab find role button click --name "로그인" 2>/dev/null || true
-
-wait_for_url_change "${ADMIN_URL}/?$" 15 || true
+ab_login_admin || { fail "비공개 QA 관리자 인증 실패"; summary; exit 1; }
 assert_url "${ADMIN_URL}/?$" "로그인 성공 → 대시보드 리다이렉트"
 
 # 대시보드 컴포넌트 렌더링 대기 (CI 환경에서는 Supabase 쿼리 느림)

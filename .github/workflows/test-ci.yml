@@ -128,16 +128,14 @@ jobs:
   qa-shop:
     needs: detect-changes
     if: needs.detect-changes.outputs.shop_changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
       NEXT_PUBLIC_API_URL: http://localhost:3000
       NEXT_PUBLIC_BASE_URL: http://localhost:3000
-      TEST_ACCOUNT_PW: ${{ secrets.TEST_ACCOUNT_PW }}
       SHOP_URL: http://localhost:3000
     steps:
       - name: Checkout repository
@@ -170,17 +168,19 @@ jobs:
         run: npx wait-on http://localhost:3000 --timeout 120000
 
       - name: Run Shop QA scenarios
+        env:
+          SHOP_QA_EMAIL: ${{ secrets.SHOP_QA_EMAIL }}
+          SHOP_QA_PASSWORD: ${{ secrets.SHOP_QA_PASSWORD }}
         run: bash scripts/qa/run-scenarios.sh ${{ needs.detect-changes.outputs.shop_scenarios }}
 
   # Admin QA 시나리오
   qa-admin:
     needs: detect-changes
     if: needs.detect-changes.outputs.admin_changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
       VITE_API_URL: http://localhost:5173
@@ -216,17 +216,19 @@ jobs:
         run: npx wait-on http://localhost:5173 --timeout 120000
 
       - name: Run Admin QA scenarios
+        env:
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
         run: bash scripts/qa/run-scenarios.sh ${{ needs.detect-changes.outputs.admin_scenarios }}
 
   # Playwright E2E - 도메인 태그 기반 선택적 실행
   e2e-admin:
     needs: detect-changes
     if: needs.detect-changes.outputs.e2e_tags != '' || needs.detect-changes.outputs.e2e_all == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-      VITE_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       VITE_API_URL: ${{ secrets.SUPABASE_URL }}/functions/v1
       VITE_BASE_URL: http://localhost:3000
       ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}

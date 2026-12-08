@@ -34,3 +34,8 @@ out
 .pnpm-store
 apps/**/node_modules
 packages/**/node_modules
+playwright/.auth/
+playwright-report/
+test-results/
+!apps/shop/.env
+!apps/admin/.env.production
