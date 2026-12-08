@@ -62,6 +62,9 @@ it('lets a visitor select and remove options before login and prevents overselli
       }) as HTMLButtonElement
     ).disabled,
   ).toBe(true);
+  const fullSize = screen.getByRole('button', { name: '270mm', pressed: true });
+  expect((fullSize as HTMLButtonElement).disabled).toBe(true);
+  fireEvent.click(fullSize);
   expect(
     screen.getByText('상품 합계 · 2켤레').parentElement?.textContent,
   ).toContain('221,804원');

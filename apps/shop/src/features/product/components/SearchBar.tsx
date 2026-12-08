@@ -1,5 +1,5 @@
 'use client';
-import { Search } from 'lucide-react';
+import { Button } from '@findyourkicks/shared';
 import { useEffect, useRef, useState } from 'react';
 import styles from './SearchBar.module.scss';
 
@@ -47,9 +47,14 @@ export function SearchBar({ defaultValue = '', onSearch }: SearchBarProps) {
         placeholder="브랜드, 상품명 검색"
         aria-label="상품 검색"
       />
-      <button type="submit" aria-label="검색하기" className={styles.submit}>
-        <Search size={19} aria-hidden="true" />
-      </button>
+      <Button
+        type="submit"
+        variant="secondary"
+        size="medium"
+        aria-label="검색하기"
+      >
+        검색
+      </Button>
     </form>
   );
 }

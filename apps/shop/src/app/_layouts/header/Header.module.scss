@@ -4,7 +4,7 @@
   @include flex-item;
   gap: 40px;
   min-height: 72px;
-  color: #171815;
+  color: $primary;
   border-bottom: 1px solid $gray-default;
 
   :is(a, button):focus-visible {

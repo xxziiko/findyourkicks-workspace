@@ -15,49 +15,12 @@
     font-size: $font-base;
     font-weight: 700;
   }
-
-  button:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-  }
 }
 
 .sizes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
   gap: 6px;
-}
-
-button.size {
-  @include flex-center-col;
-  gap: 2px;
-  min-height: 48px;
-  border: 1px solid $gray-light;
-  border-radius: 6px;
-  font-size: $font-sm;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-
-  &:hover:enabled {
-    border-color: currentColor;
-  }
-
-  &:disabled {
-    color: $disabled;
-    background: $gray-default;
-    cursor: default;
-  }
-
-  &[aria-pressed='true'] {
-    background: var(--foreground);
-    color: var(--background);
-    border-color: var(--foreground);
-  }
-
-  small {
-    font-size: $font-xs;
-    font-weight: 400;
-  }
 }
 
 .summary {

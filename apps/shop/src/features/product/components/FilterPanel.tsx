@@ -1,5 +1,6 @@
 'use client';
 import type { FilterOptions, ProductFilters } from '@/features/product/types';
+import { CheckBox } from '@/shared/components';
 import type { ChangeEvent } from 'react';
 import styles from './FilterPanel.module.scss';
 
@@ -53,9 +54,13 @@ export function FilterPanel({
           <p className={styles.group__title}>브랜드</p>
           <div className={styles.group__list}>
             {filterOptions.brands.map((brand) => (
-              <label key={brand.id} className={styles.checkLabel}>
-                <input
-                  type="checkbox"
+              <label
+                key={brand.id}
+                className={styles.checkLabel}
+                htmlFor={`brand-${brand.id}`}
+              >
+                <CheckBox
+                  id={`brand-${brand.id}`}
                   checked={filters.brand?.includes(brand.name) ?? false}
                   onChange={() => handleBrand(brand.name)}
                 />
@@ -71,9 +76,13 @@ export function FilterPanel({
           <p className={styles.group__title}>카테고리</p>
           <div className={styles.group__list}>
             {filterOptions.categories.map((cat) => (
-              <label key={cat.id} className={styles.checkLabel}>
-                <input
-                  type="checkbox"
+              <label
+                key={cat.id}
+                className={styles.checkLabel}
+                htmlFor={`category-${cat.id}`}
+              >
+                <CheckBox
+                  id={`category-${cat.id}`}
                   checked={filters.category?.includes(cat.name) ?? false}
                   onChange={() => handleCategory(cat.name)}
                 />

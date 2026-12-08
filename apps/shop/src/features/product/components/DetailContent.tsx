@@ -57,10 +57,11 @@ export default function DetailContent({
                 selectedOptions.find((item) => item.size === size)?.quantity ??
                 0;
               return (
-                <button
+                <Button
                   key={size}
                   type="button"
-                  className={styles.size}
+                  variant={quantity > 0 ? 'primary' : 'secondary'}
+                  size="medium"
                   aria-pressed={quantity > 0}
                   disabled={quantity >= stock}
                   onClick={() => {
@@ -68,8 +69,8 @@ export default function DetailContent({
                     handleSelectSize(size);
                   }}
                 >
-                  <span>{size}mm</span> {stock <= 0 && <small>품절</small>}
-                </button>
+                  {size}mm{stock <= 0 && ' 품절'}
+                </Button>
               );
             })}
           </div>

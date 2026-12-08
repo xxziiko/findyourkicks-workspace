@@ -1,8 +1,8 @@
 .banners {
   width: 100%;
   aspect-ratio: 1216 / 500;
-  --swiper-pagination-color: #fff;
-  --swiper-pagination-bullet-inactive-color: #fff;
+  --swiper-pagination-color: #{$secondary};
+  --swiper-pagination-bullet-inactive-color: #{$secondary};
   --swiper-pagination-bullet-inactive-opacity: 0.5;
 }
 
@@ -11,7 +11,7 @@
   display: flex;
   align-items: stretch;
   height: 100%;
-  color: #fff;
+  color: $secondary;
 
   &:focus-visible {
     outline: 2px solid currentColor;
@@ -31,7 +31,7 @@
   justify-content: center;
   min-width: 0;
   padding: clamp(24px, 5vw, 76px);
-  background: linear-gradient(90deg, rgba(10, 12, 11, 0.82), transparent 83%);
+  background: linear-gradient(90deg, rgba($primary, 0.82), transparent 83%);
 }
 
 .brand {
@@ -56,14 +56,13 @@
 }
 
 .action {
+  @include variant-color($secondary, $primary);
   display: inline-flex;
   align-items: center;
   gap: 12px;
   margin-top: 32px;
   padding: 12px 20px;
-  border-radius: 999px;
-  background: #171815;
-  color: white;
+  border-radius: $radius-sm;
   font-size: $font-sm;
   font-weight: 600;
 }
