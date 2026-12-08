@@ -56,7 +56,6 @@ export default function DetailContent({
               const quantity =
                 selectedOptions.find((item) => item.size === size)?.quantity ??
                 0;
-              const atStockLimit = quantity >= stock;
               return (
                 <Button
                   key={size}
@@ -64,10 +63,8 @@ export default function DetailContent({
                   variant={quantity > 0 ? 'primary' : 'secondary'}
                   size="medium"
                   aria-pressed={quantity > 0}
-                  aria-disabled={atStockLimit}
-                  disabled={stock <= 0}
+                  disabled={quantity >= stock}
                   onClick={() => {
-                    if (atStockLimit) return;
                     if (isSuccess || isError) reset();
                     handleSelectSize(size);
                   }}
