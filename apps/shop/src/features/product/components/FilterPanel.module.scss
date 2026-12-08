@@ -1,47 +1,37 @@
 .panel {
-  display: flex;
-  flex-direction: column;
+  @include flex-col;
   gap: 20px;
   padding: 16px;
   border: 1px solid $gray-light;
   border-radius: $radius-base;
-  background-color: var(--background);
+  color: $primary;
+  background-color: $secondary;
 }
 
 .group {
-  display: flex;
-  flex-direction: column;
+  @include flex-col;
   gap: 8px;
 
   &__title {
     font-size: $font-sm;
     font-weight: 600;
-    color: var(--foreground);
   }
 
   &__list {
-    display: flex;
-    flex-wrap: wrap;
+    @include flex-wrap;
     gap: 6px 16px;
   }
 }
 
 .checkLabel {
-  display: flex;
-  align-items: center;
+  @include flex-item;
   gap: 6px;
   font-size: $font-sm;
   cursor: pointer;
-
-  input[type='checkbox'] {
-    cursor: pointer;
-    accent-color: var(--foreground);
-  }
 }
 
 .priceRange {
-  display: flex;
-  align-items: center;
+  @include flex-item;
   gap: 8px;
 }
 
@@ -54,7 +44,7 @@
   outline: none;
 
   &:focus {
-    border-color: var(--foreground);
+    border-color: $primary;
   }
 }
 

@@ -1,5 +1,6 @@
 'use client';
 import type { ProductFilters } from '@/features/product/types';
+import { Button } from '@findyourkicks/shared';
 import styles from './FilterChips.module.scss';
 
 interface FilterChipsProps {
@@ -48,24 +49,20 @@ export function FilterChips({ filters, onRemove, onClear }: FilterChipsProps) {
   return (
     <div className={styles.wrapper}>
       {chips.map((chip) => (
-        <span
+        <Button
           key={`${chip.key}-${chip.value ?? chip.label}`}
-          className={styles.chip}
+          type="button"
+          variant="primary"
+          size="small"
+          aria-label={`${chip.label} 필터 제거`}
+          onClick={() => onRemove(chip.key, chip.value)}
         >
-          {chip.label}
-          <button
-            type="button"
-            className={styles.chip__remove}
-            onClick={() => onRemove(chip.key, chip.value)}
-            aria-label={`${chip.label} 필터 제거`}
-          >
-            ×
-          </button>
-        </span>
+          {chip.label} ×
+        </Button>
       ))}
-      <button type="button" className={styles.clearBtn} onClick={onClear}>
+      <Button type="button" variant="secondary" size="small" onClick={onClear}>
         전체 초기화
-      </button>
+      </Button>
     </div>
   );
 }

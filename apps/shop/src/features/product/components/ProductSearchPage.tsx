@@ -2,6 +2,7 @@
 import { productQueries } from '@/features/product/hooks/queries/productQueries';
 import useProductList from '@/features/product/hooks/useProductList';
 import type { ProductFilters } from '@/features/product/types';
+import { Button } from '@findyourkicks/shared';
 import { useQuery } from '@tanstack/react-query';
 import { SlidersHorizontal } from 'lucide-react';
 import { useState } from 'react';
@@ -59,10 +60,11 @@ export function ProductSearchPage() {
               {options.data.sizes.map((size) => {
                 const selected = filters.size?.includes(size) ?? false;
                 return (
-                  <button
+                  <Button
                     type="button"
                     key={size}
-                    className={styles.size}
+                    variant={selected ? 'primary' : 'secondary'}
+                    size="medium"
                     aria-pressed={selected}
                     onClick={() =>
                       selected
@@ -74,7 +76,7 @@ export function ProductSearchPage() {
                     }
                   >
                     {size}
-                  </button>
+                  </Button>
                 );
               })}
               {options.data.sizes.length === 0 && (
@@ -82,29 +84,35 @@ export function ProductSearchPage() {
               )}
             </div>
           ) : options.isError ? (
-            <p role="status">
-              필터를 불러오지 못했습니다.{' '}
-              <button type="button" onClick={() => options.refetch()}>
+            <div className={styles.sizeList} role="status">
+              <p>필터를 불러오지 못했습니다.</p>
+              <Button
+                type="button"
+                variant="secondary"
+                size="small"
+                onClick={() => void options.refetch()}
+              >
                 다시 시도
-              </button>
-            </p>
+              </Button>
+            </div>
           ) : (
             <p role="status">사이즈를 불러오는 중입니다.</p>
           )}
         </fieldset>
 
         <div className={styles.toolbar}>
-          <button
+          <Button
             type="button"
-            className={styles.filterToggle}
+            variant={showFilter ? 'primary' : 'secondary'}
+            size="medium"
+            icon={<SlidersHorizontal size={16} aria-hidden="true" />}
             aria-expanded={showFilter}
             aria-controls="catalog-filters"
             disabled={!options.data}
             onClick={() => setShowFilter((open) => !open)}
           >
-            <SlidersHorizontal size={16} aria-hidden="true" />
             필터 {showFilter ? '닫기' : '열기'}
-          </button>
+          </Button>
           <SortSelect
             value={filters.sort ?? 'latest'}
             onChange={(sort) => setFilters({ ...filters, sort })}
@@ -148,22 +156,23 @@ export function ProductSearchPage() {
               : '판매 중인 상품이 없습니다.'}
           </p>
           {activeFilterCount > 0 && (
-            <button type="button" onClick={clearFilters}>
+            <Button type="button" variant="secondary" onClick={clearFilters}>
               조건 해제하고 전체 상품 보기
-            </button>
+            </Button>
           )}
         </div>
       )}
 
       {hasNextPage && (
         <div className={styles.loadMore}>
-          <button
+          <Button
             type="button"
+            variant="secondary"
             onClick={handleFetchNextPage}
             disabled={isFetchingNextPage}
           >
             {isFetchingNextPage ? '불러오는 중...' : '더 보기'}
-          </button>
+          </Button>
         </div>
       )}
     </section>
