@@ -10,7 +10,7 @@ export default function CartNavBtn() {
 
   return (
     <Link href="/cart" className={styles.tab}>
-      장바구니
+      CART
       {!!badgeCount && <CartBadge quantity={badgeCount} />}
     </Link>
   );

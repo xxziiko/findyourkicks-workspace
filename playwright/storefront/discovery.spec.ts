@@ -43,7 +43,9 @@ test('공개 스토어에서 재고를 기준으로 상품을 찾고 수량과 �
   });
 
   await test.step('검색어와 브랜드·사이즈를 적용하면 실제 재고가 있는 두 상품이 남는다', async () => {
-    await activate(page.getByRole('link', { name: '전체 상품', exact: true }));
+    await activate(
+      page.locator('header').getByRole('link', { name: 'SHOP', exact: true }),
+    );
     await search.fill('하이');
     await search.press('Enter');
     await expect(page).toHaveURL(/q=/);

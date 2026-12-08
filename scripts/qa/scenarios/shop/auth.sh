@@ -16,7 +16,7 @@ ab_open "${SHOP_URL}/login"
 ab find role button click --name "테스트 계정으로 로그인"
 wait_for_url_change "[^/]/$" 15 || true
 assert_url "${SHOP_URL}/?$" "테스트 계정 로그인 → 메인 리다이렉트"
-assert_visible "로그아웃" "로그인 후 로그아웃 버튼 표시"
+assert_visible "LOGOUT" "로그인 후 LOGOUT 버튼 표시"
 
 # ── 2. 인증 상태에서 /login 접근 → / 리다이렉트 ──
 ab_open "${SHOP_URL}/login"
@@ -36,7 +36,7 @@ else
     fail "인증 상태 /login → / 리다이렉트 (실제: $current_url)"
   fi
 fi
-assert_visible "로그아웃" "리다이렉트 후 로그아웃 표시"
+assert_visible "LOGOUT" "리다이렉트 후 LOGOUT 표시"
 ab_close
 
 # ── 3. 카카오 로그인 버튼 → kakao.com 리다이렉트 ──
